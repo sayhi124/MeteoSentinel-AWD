@@ -1,0 +1,102 @@
+{
+  "verifiedAt": "2026-11-27T11:43:17.492144+00:00",
+  "profile": "discovery-lab",
+  "realQdrant": true,
+  "checks": [
+    {
+      "check": "Two unique Activity registrations",
+      "passed": true,
+      "evidence": {
+        "instances": [
+          "activity-service:8218",
+          "activity-service:8216"
+        ],
+        "statuses": [
+          "UP",
+          "UP"
+        ]
+      }
+    },
+    {
+      "check": "Eureka metadata links to health and info",
+      "passed": true,
+      "evidence": true
+    },
+    {
+      "check": "Actual heartbeat renewals",
+      "passed": true,
+      "evidence": true
+    },
+    {
+      "check": "Real Qdrant health and readiness",
+      "passed": true,
+      "evidence": {
+        "database": "Qdrant 1.15.5 native process",
+        "fixture": false
+      }
+    },
+    {
+      "check": "Info, JVM/HTTP metrics, correlation and no env exposure",
+      "passed": true,
+      "evidence": true
+    },
+    {
+      "check": "Runtime logger change and restoration",
+      "passed": true,
+      "evidence": true
+    },
+    {
+      "check": "OpenFeign discovery and load balancing by logical name",
+      "passed": true,
+      "evidence": {
+        "responsePorts": [
+          8216,
+          8218
+        ]
+      }
+    },
+    {
+      "check": "Real database outage: health/readiness DOWN, liveness UP, Eureka DOWN, consumer excludes instances",
+      "passed": true,
+      "evidence": true
+    },
+    {
+      "check": "Database recovery without restarting Activity",
+      "passed": true,
+      "evidence": true
+    },
+    {
+      "check": "Graceful shutdown cancels the Eureka registration",
+      "passed": true,
+      "evidence": true
+    },
+    {
+      "check": "Abrupt crash removed by lease expiry/eviction",
+      "passed": true,
+      "evidence": {
+        "labLeaseSeconds": 6,
+        "labEvictionIntervalMs": 1000,
+        "selfPreservation": "disabled only in lab"
+      }
+    },
+    {
+      "check": "Business recommendations still honestly return 501",
+      "passed": true,
+      "evidence": true
+    }
+  ],
+  "finalInstances": [
+    "activity-service:8218",
+    "activity-service:8216"
+  ],
+  "mavenVerification": {
+    "command": "mvn -B -ntp verify",
+    "counts": {
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "modules": "all ten Spring Boot modules"
+  }
+}

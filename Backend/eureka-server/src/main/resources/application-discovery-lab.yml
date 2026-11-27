@@ -1,0 +1,10 @@
+# Isolated local lab only: fast eviction permits a short, reproducible crash exercise.
+server:
+  address: 127.0.0.1
+  port: 8761
+eureka:
+  server:
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 1000
+    response-cache-update-interval-ms: 1000
+    use-read-only-response-cache: false

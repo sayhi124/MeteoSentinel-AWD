@@ -37,6 +37,8 @@ Activity utilise Qdrant pour la similarité sémantique du catalogue ; la pertin
 
 ## Lancement local — Windows / PowerShell
 
+Pour le travail du chapitre 4 sur **Activity Service** : [découverte Eureka et observabilité](Documentation/Activity-Discovery-Observability.md). Le laboratoire démarre deux instances Activity, un registre Eureka et Qdrant réel, avec une vérification automatisée des pannes et de la reprise.
+
 Prérequis : JDK 17, Maven 3.6.3+, Node 22 pour reconstruire le portail, accès initial à Maven Central et npm.
 
 ```powershell

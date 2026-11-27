@@ -2,3 +2,6 @@ design:
   database:
     url: ${DATABASE_URL}
     api-key: ${DATABASE_API_KEY:}
+activity:
+  qdrant:
+    health-enabled: true

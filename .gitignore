@@ -8,5 +8,9 @@ data/
 
 Frontend/node_modules/
 .tools/
+.idea/
+*.iml
+__pycache__/
+*.pyc
 .build*/
 
