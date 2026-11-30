@@ -1,0 +1,51 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: forecast
+              uri: ${FORECAST_URI:lb://service-forecast}
+              predicates:
+                - Path=/api/forecasts/**
+            - id: forecast-docs
+              uri: ${FORECAST_URI:lb://service-forecast}
+              predicates:
+                - Path=/docs/forecast
+              filters:
+                - SetPath=/v3/api-docs
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.cloud.gateway.filter.ReactiveLoadBalancerClientFilter: TRACE
+    reactor.netty.http.client: DEBUG
+
+springdoc:
+  swagger-ui:
+    disable-swagger-default-url: true
+    urls:
+      - name: Forecast
+        url: /docs/forecast
+
+---
+spring:
+  config:
+    activate:
+      on-profile: static
+
+eureka:
+  client:
+    enabled: false
+
+FORECAST_URI: http://localhost:8086
