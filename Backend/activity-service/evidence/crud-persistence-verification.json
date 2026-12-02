@@ -1,0 +1,152 @@
+{
+  "startedAt": "2026-12-02T17:00:06.174777+00:00",
+  "database": "real Qdrant native process; isolated disk storage",
+  "collection": "activity_catalog_v1",
+  "checks": [
+    {
+      "name": "CREATE returns 201",
+      "passed": true,
+      "evidence": {
+        "status": 201,
+        "response": {
+          "id": "f89ba3d8-fbeb-4b01-904f-672615867551",
+          "details": {
+            "name": "Persistence test cycling",
+            "description": "Outdoor cycling test",
+            "category": "CYCLE",
+            "durationMinutes": 60,
+            "minTemperatureC": 10.0,
+            "maxTemperatureC": 30.0,
+            "maxWindKmh": 20.0,
+            "maxRainMm": 1.0,
+            "tags": [
+              "test"
+            ]
+          },
+          "createdAt": "2026-12-02T17:00:29.631181800Z",
+          "updatedAt": "2026-12-02T17:00:29.631181800Z",
+          "embeddingStatus": "NOT_INDEXED"
+        }
+      }
+    },
+    {
+      "name": "CREATE persisted exact payload in Qdrant",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "READ one matches saved activity",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "LIST includes saved activity",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Second activity created",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Pagination returns distinct records",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "UPDATE returns 200 and preserves identity/creation date",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "UPDATE persisted exact payload in Qdrant",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Saved update survives Activity restart",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Saved update survives Qdrant and Activity restart",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Missing required attributes rejected with 400",
+      "passed": true,
+      "evidence": {
+        "status": 400
+      }
+    },
+    {
+      "name": "Invalid temperature range rejected with 400",
+      "passed": true,
+      "evidence": {
+        "status": 400
+      }
+    },
+    {
+      "name": "Invalid duration rejected with 400",
+      "passed": true,
+      "evidence": {
+        "status": 400
+      }
+    },
+    {
+      "name": "Invalid list limit rejected with 400",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "GET nonexistent activity returns 404",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "PUT nonexistent activity returns 404",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "DELETE nonexistent activity returns 404",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "DELETE returns 204",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "DELETE removes Qdrant point",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Deleted activity returns 404",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Deletion survives Qdrant and Activity restart",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "List empty after deleting test records",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Database outage returns 503 rather than false success",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "qdrantVersion": "1.15.5",
+  "passed": true,
+  "finishedAt": "2026-12-02T17:01:16.574041+00:00"
+}

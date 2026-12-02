@@ -1,14 +1,30 @@
 # Activity Service
 
-Responsable : **Mohamed Aziz Sayhi**. Base exclusive prévue : `activity_db`.
+Responsable : **Mohamed Aziz Sayhi**. Base exclusive : **Qdrant**, collection `activity_catalog_v1`.
 
 Classer les créneaux selon météo, air et préférences.
 
-Projet Spring Boot initialisé. Ce squelette compile et démarre ; le métier renvoie volontairement 501 jusqu’à validation de conception. Modèles Java dans `src/main/java/tn/esprit/meteosentinel/model`. Contrats, base justifiée, API, interlocuteurs et pannes : [fiche individuelle](../../Documentation/Services/activity-service.md).
+CRUD d'activités persisté dans Qdrant : création, lecture unitaire, liste paginée, modification et suppression sous `/api/activities`. Une activité définit catégorie, durée, description, tags et limites de température, vent et pluie. La recherche sémantique et les recommandations restent planifiées et renvoient 501.
+
+[Organisation Controller / Service / Repository](STRUCTURE.md). [Rapport des 23 vérifications réelles de persistance](evidence/crud-persistence-verification.json).
 
 Port local : 8216. GET `/actuator/health` et `/api/activities/design`. Lancement depuis la racine avec `scripts/start.ps1`.
 
-Base prévue : **Qdrant (vectoriel)**, exclusive au service. Le mode local démarre sans base externe, sans persistance et sans simulation métier. Le profil `databases` charge la configuration de la base prévue. Keycloak est activé avec le profil `secure` ; le mode local est explicitement sans authentification et lié à 127.0.0.1. L'état `databaseConnected:false` indique qu'aucun adaptateur métier n'a encore été validé.
+Le CRUD requiert Qdrant (`QDRANT_URL`, défaut `http://127.0.0.1:6333`) et ne dispose pas de repli en mémoire. Les points stockent les attributs dans leur payload ; aucun embedding artificiel n'est créé. Keycloak est activé avec le profil `secure` ; les écritures exigent `activity.write`. Le mode local sans authentification est lié à 127.0.0.1. Les métadonnées historiques de `/design` décrivent encore la conception initiale et ne constituent pas une sonde de connexion ; utiliser `/actuator/health` avec la sonde Qdrant activée.
+
+## Vérifier le CRUD et la persistance
+
+```powershell
+mvn -B -ntp -pl Backend/activity-service -am verify
+python scripts/activity-discovery-lab.py setup
+python Backend/activity-service/scripts/verify-crud-persistence.py
+```
+
+Le script Windows lance une véritable base isolée sur 6343/6344 et Activity sur 8226, vérifie les payloads, redémarre les processus et contrôle que modifications et suppressions persistent. Il teste aussi les erreurs 400/404/503, puis arrête uniquement ses propres processus. Les données existantes ne sont pas modifiées.
+
+## Contrats d'intégration
+
+`GET /api/activities/{id}/weather-assessment?city=TUNIS` utilise OpenFeign vers `weather-service` ; le service distant doit fournir le contrat attendu. Le profil additionnel `activity-app` active `POST /api/activities/{id}/publish` (en-tête `Idempotency-Key`) et le relais RabbitMQ avec stockage local durable. Les paramètres RabbitMQ sont fournis par variables d'environnement. Une confirmation du broker ne signifie pas que le consommateur a traité l'événement. Ces intégrations restent à vérifier de bout en bout avec les propriétaires des services ; cette branche n'ajoute aucun adaptateur Weather ou DataHub.
 
 ## Chapitre 4 — découverte et observabilité
 
