@@ -1,5 +1,7 @@
 # MétéoSentinel — Validation 1 / AWD
 
+**Version intégrée : `feature/team-integration`.** [Comparaison des branches, configuration commune et vérification réelle](Documentation/Team-Integration.md). Activity et Forecast disposent de CRUD persistants ; DataHub reste au niveau du socle publié. Les paragraphes S4 ci-dessous décrivent la livraison historique initiale.
+
 Une plateforme de choix d’activités et de créneaux expliqués à partir de météo, qualité de l’air et préférences. **S4 : conception et projets initialisés, pas un produit terminé.** Le métier commence après validation de l’enseignant. Les routes métier retournent volontairement **501 Not Implemented** ; le portail montre la conception et l’état réel des services.
 
 ## Équipe et données exclusives

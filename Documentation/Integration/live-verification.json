@@ -1,0 +1,151 @@
+{
+  "checks": [
+    {
+      "name": "Shared Eureka contains all services and two Forecast instances",
+      "passed": true,
+      "evidence": {
+        "applications": [
+          "activity-service",
+          "api-gateway",
+          "forecast-service",
+          "datahub-service"
+        ],
+        "forecastInstances": 2
+      }
+    },
+    {
+      "name": "DataHub scaffold reachable through Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "DataHub unfinished endpoint returns honest 501",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Activity CREATE through Gateway/Eureka/Qdrant",
+      "passed": true,
+      "evidence": {
+        "status": 201
+      }
+    },
+    {
+      "name": "Activity READ through Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Activity UPDATE through Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Activity LIST through Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Forecast CREATE through Gateway/Eureka/MongoDB",
+      "passed": true,
+      "evidence": {
+        "status": 201
+      }
+    },
+    {
+      "name": "Forecast READ through Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Forecast current and history through Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Forecast UPDATE persisted in MongoDB",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "activity OpenAPI available through shared Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "forecast OpenAPI available through shared Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Unified Swagger lists Activity and Forecast",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Swagger UI served by shared Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Default strategy logged as RoundRobinLoadBalancer",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Default Round Robin alternates actual Forecast instances",
+      "passed": true,
+      "evidence": {
+        "selectedPorts": [
+          "8232",
+          "8212",
+          "8232",
+          "8212",
+          "8232",
+          "8212",
+          "8232",
+          "8212"
+        ]
+      }
+    },
+    {
+      "name": "Random enabled only for Forecast; other services RoundRobin",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Random Gateway reached both actual Forecast instances",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Activity update survives process restart",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Forecast update survives process restart",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Activity DELETE through Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Forecast DELETE through Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Deleted Forecast returns 404",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "datahubStatus": "remote branch identical to main; scaffold only",
+  "startedAt": "2026-12-02T17:20:21.426241+00:00",
+  "passed": true,
+  "finishedAt": "2026-12-02T17:22:58.826868+00:00"
+}

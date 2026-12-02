@@ -1,0 +1,93 @@
+{
+  "verifiedAt": "2026-12-02T17:23:13.944777+00:00",
+  "command": "mvn -B -ntp verify",
+  "passed": true,
+  "tests": 31,
+  "suites": [
+    {
+      "suite": "tn.esprit.meteosentinel.ActivityBusinessTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "tn.esprit.meteosentinel.ActivityObservabilityIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "tn.esprit.meteosentinel.DesignControllerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "tn.esprit.meteosentinel.observability.QdrantHealthIndicatorTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "tn.esprit.meteosentinel.observability.RequestCorrelationFilterTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "tn.esprit.meteosentinel.ObservabilitySecurityIntegrationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "tn.esprit.meteosentinel.DesignControllerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "tn.esprit.meteosentinel.DesignControllerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "tn.esprit.meteosentinel.ForecastLoadBalancerIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "tn.esprit.meteosentinel.DesignControllerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "tn.esprit.service_forecast.ServiceForecastApplicationTests",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "tn.esprit.meteosentinel.DesignControllerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "tn.esprit.meteosentinel.DesignControllerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "sourceBranches": {
+    "origin/main": "d9158a4869385ead1fa4a19d0ea69bec923d0d8f",
+    "origin/ahmed-datahub-service": "d9158a4869385ead1fa4a19d0ea69bec923d0d8f",
+    "origin/dhia-forcast-service": "ff1c288c7b9ae330ce8a5ad41b7980a2f14f7eef",
+    "origin/feature/activity-crud-qdrant": "c2909b792b51c4b8016d5eae13f28cb21fe4a624",
+    "origin/feature/activity-discovery-observability": "933830d38c18c04789ea8d217a503eb8e468df65"
+  }
+}

@@ -1,5 +1,7 @@
 # Atelier d’observabilité avec Spring Boot Actuator
 
+> **Version intégrée de l'équipe :** nom Eureka `forecast-service`, port `8212`, Eureka `8762`, Gateway partagé `8180`. Le module utilise le parent Maven commun. Les ports `8086/8085/8761` ci-dessous correspondent à l'atelier autonome historique. Voir [le guide d'intégration](../../Documentation/Team-Integration.md). Le dossier `api-gateway` conserve l'atelier original ; ne pas le démarrer en parallèle du Gateway partagé.
+
 **Partie individuelle · Forecast Service · Dhia Borzli**
 
 ## Mise en situation

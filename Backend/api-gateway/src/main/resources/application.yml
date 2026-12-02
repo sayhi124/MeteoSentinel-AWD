@@ -4,13 +4,23 @@ server:
 spring:
   application:
     name: api-gateway
-  config:
-    import: "configserver:${CONFIG_SERVER_URL:http://127.0.0.1:8889}"
   cloud:
     gateway:
       server:
         webflux:
           routes:
+            - id: activity-openapi
+              uri: lb://activity-service
+              predicates:
+                - Path=/openapi/activity
+              filters:
+                - SetPath=/v3/api-docs
+            - id: forecast-openapi
+              uri: lb://forecast-service
+              predicates:
+                - Path=/openapi/forecast
+              filters:
+                - SetPath=/v3/api-docs
             - id: weather-service
               uri: lb://weather-service
               predicates:
@@ -55,3 +65,31 @@ management:
     web:
       exposure:
         include: health,info
+springdoc:
+  swagger-ui:
+    disable-swagger-default-url: true
+    urls:
+      - name: Activity
+        url: /openapi/activity
+      - name: Forecast
+        url: /openapi/forecast
+logging:
+  level:
+    org.springframework.cloud.gateway.filter.ReactiveLoadBalancerClientFilter: TRACE
+
+---
+spring:
+  config:
+    activate:
+      on-profile: "!integration"
+    import: "configserver:${CONFIG_SERVER_URL:http://127.0.0.1:8889}"
+---
+spring:
+  config:
+    activate:
+      on-profile: integration
+  cloud:
+    config:
+      enabled: false
+      import-check:
+        enabled: false

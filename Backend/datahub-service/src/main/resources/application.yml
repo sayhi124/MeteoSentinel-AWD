@@ -6,8 +6,6 @@ spring:
     name: datahub-service
   profiles:
     default: local
-  config:
-    import: "configserver:${CONFIG_SERVER_URL:http://127.0.0.1:8889}"
   rabbitmq:
     listener:
       simple:
@@ -46,3 +44,20 @@ info:
   stage: Validation 1 — squelette de conception
   service: datahub-service
   businessImplemented: false
+
+---
+spring:
+  config:
+    activate:
+      on-profile: "!integration"
+    import: "configserver:${CONFIG_SERVER_URL:http://127.0.0.1:8889}"
+---
+spring:
+  config:
+    activate:
+      on-profile: integration
+  cloud:
+    config:
+      enabled: false
+      import-check:
+        enabled: false

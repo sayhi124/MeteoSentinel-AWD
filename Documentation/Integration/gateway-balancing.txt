@@ -1,0 +1,25 @@
+2026-12-02T18:21:49.787+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8217/api/datahub/design
+2026-12-02T18:21:50.010+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8217/api/datahub/design
+2026-12-02T18:21:50.041+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8217/api/datahub
+2026-12-02T18:21:50.096+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8216/api/activities
+2026-12-02T18:21:51.933+01:00  INFO 20852 --- [api-gateway] [           main] t.e.m.LoadBalancerDiagnostics            : Load balancing activity-service = RoundRobinLoadBalancer
+2026-12-02T18:21:51.964+01:00  INFO 20852 --- [api-gateway] [           main] t.e.m.LoadBalancerDiagnostics            : Load balancing forecast-service = RoundRobinLoadBalancer
+2026-12-02T18:21:51.965+01:00  INFO 20852 --- [api-gateway] [           main] t.e.m.LoadBalancerDiagnostics            : Load balancing datahub-service = RoundRobinLoadBalancer
+2026-12-02T18:22:02.436+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8216/api/activities/e6516691-fe16-4b8a-8fc0-53206de731b7
+2026-12-02T18:22:02.488+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8216/api/activities/e6516691-fe16-4b8a-8fc0-53206de731b7
+2026-12-02T18:22:02.840+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8216/api/activities
+2026-12-02T18:22:02.870+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8212/api/forecasts/TUNIS/runs
+2026-12-02T18:22:04.019+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8232/api/forecasts/TUNIS/runs/10680502-5e8a-4787-b8d8-7243e80d53d5
+2026-12-02T18:22:04.182+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8212/api/forecasts/TUNIS
+2026-12-02T18:22:04.306+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8232/api/forecasts/TUNIS/runs
+2026-12-02T18:22:04.365+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8212/api/forecasts/TUNIS/runs/10680502-5e8a-4787-b8d8-7243e80d53d5
+2026-12-02T18:22:04.416+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8216/v3/api-docs
+2026-12-02T18:22:04.822+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8232/v3/api-docs
+2026-12-02T18:22:05.276+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8232/api/forecasts/TUNIS
+2026-12-02T18:22:05.305+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8212/api/forecasts/TUNIS
+2026-12-02T18:22:05.340+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8232/api/forecasts/TUNIS
+2026-12-02T18:22:05.376+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8212/api/forecasts/TUNIS
+2026-12-02T18:22:05.395+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8232/api/forecasts/TUNIS
+2026-12-02T18:22:05.410+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8212/api/forecasts/TUNIS
+2026-12-02T18:22:05.432+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8232/api/forecasts/TUNIS
+2026-12-02T18:22:05.452+01:00 TRACE 20852 --- [api-gateway] [     parallel-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://127.0.0.1:8212/api/forecasts/TUNIS
