@@ -1,0 +1,115 @@
+{
+  "info": {
+    "_postman_id": "dced22f0-e4ea-4369-afd7-506424fa762e",
+    "name": "Atelier API Gateway",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59180038",
+    "_collection_link": "https://go.postman.co/collection/59180038-dced22f0-e4ea-4369-afd7-506424fa762e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "ForecastHour - Prévision courante de Tunis",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{gateway}}/api/forecasts/TUN",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "api",
+            "forecasts",
+            "TUN"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ForecastRun - Historique de Sfax",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{gateway}}/api/forecasts/SFX/runs",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "api",
+            "forecasts",
+            "SFX",
+            "runs"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ForecastRun - Historique de Tunis",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{gateway}}/api/forecasts/TUN/runs",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "api",
+            "forecasts",
+            "TUN",
+            "runs"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "http://localhost:8085"
+    }
+  ]
+}

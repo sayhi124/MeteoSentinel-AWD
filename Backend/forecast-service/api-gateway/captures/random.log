@@ -1,0 +1,15 @@
+2026-11-30T13:12:28.050+01:00  INFO 12640 --- [gateway] [           main] tn.esprit.gateway.GatewayApplication     : Load balancing service-forecast = RandomLoadBalancer
+2026-11-30T13:12:26.464+01:00 TRACE 12640 --- [gateway] [ctor-http-nio-4] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://localhost:8087/api/forecasts/TUN/runs
+2026-11-30T13:12:26.523+01:00 TRACE 12640 --- [gateway] [ctor-http-nio-5] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://localhost:8087/api/forecasts/TUN/runs
+2026-11-30T13:12:26.596+01:00 TRACE 12640 --- [gateway] [ctor-http-nio-6] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://localhost:8086/api/forecasts/TUN/runs
+2026-11-30T13:12:26.669+01:00 TRACE 12640 --- [gateway] [ctor-http-nio-7] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://localhost:8086/api/forecasts/TUN/runs
+2026-11-30T13:12:26.741+01:00 TRACE 12640 --- [gateway] [ctor-http-nio-8] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://localhost:8086/api/forecasts/TUN/runs
+2026-11-30T13:12:26.806+01:00 TRACE 12640 --- [gateway] [ctor-http-nio-9] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://localhost:8087/api/forecasts/TUN/runs
+2026-11-30T13:12:26.865+01:00 TRACE 12640 --- [gateway] [tor-http-nio-10] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://localhost:8086/api/forecasts/TUN/runs
+2026-11-30T13:12:26.928+01:00 TRACE 12640 --- [gateway] [tor-http-nio-11] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://localhost:8087/api/forecasts/TUN/runs
+2026-11-30T13:12:26.983+01:00 TRACE 12640 --- [gateway] [tor-http-nio-12] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://localhost:8086/api/forecasts/TUN/runs
+2026-11-30T13:12:27.062+01:00 TRACE 12640 --- [gateway] [ctor-http-nio-1] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://localhost:8087/api/forecasts/TUN/runs
+2026-11-30T13:12:27.122+01:00 TRACE 12640 --- [gateway] [ctor-http-nio-2] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://localhost:8086/api/forecasts/TUN/runs
+2026-11-30T13:12:27.177+01:00 TRACE 12640 --- [gateway] [ctor-http-nio-3] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://localhost:8087/api/forecasts/TUN/runs
+2026-11-30T13:12:27.251+01:00 TRACE 12640 --- [gateway] [ctor-http-nio-4] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://localhost:8087/api/forecasts/TUN/runs
+2026-11-30T13:12:38.919+01:00 TRACE 12640 --- [gateway] [tor-http-nio-10] s.c.g.f.ReactiveLoadBalancerClientFilter : LoadBalancerClientFilter url chosen: http://localhost:8086/api/forecasts/TUN/runs
