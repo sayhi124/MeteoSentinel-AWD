@@ -45,6 +45,9 @@ info:
   service: datahub-service
   businessImplemented: false
 
+springdoc:
+  paths-to-match: /api/datahub/**
+
 ---
 spring:
   config:

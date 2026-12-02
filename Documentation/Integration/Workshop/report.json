@@ -1,0 +1,300 @@
+{
+  "checks": [
+    {
+      "name": "Shared Eureka contains all services and two Forecast instances",
+      "passed": true,
+      "evidence": {
+        "applications": [
+          "alert-service",
+          "activity-service",
+          "api-gateway",
+          "weather-service",
+          "forecast-service",
+          "datahub-service",
+          "air-quality-service",
+          "user-service"
+        ],
+        "forecastInstances": 2
+      }
+    },
+    {
+      "name": "DataHub scaffold reachable through Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "DataHub unfinished endpoint returns honest 501",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Activity CREATE through Gateway/Eureka/Qdrant",
+      "passed": true,
+      "evidence": {
+        "status": 201
+      }
+    },
+    {
+      "name": "Activity READ through Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Activity UPDATE through Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Activity LIST through Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Forecast CREATE through Gateway/Eureka/MongoDB",
+      "passed": true,
+      "evidence": {
+        "status": 201
+      }
+    },
+    {
+      "name": "Forecast READ through Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Forecast current and history through Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Forecast UPDATE persisted in MongoDB",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "activity OpenAPI available through shared Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "activity Swagger Try-it-out stays on Gateway origin",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "forecast OpenAPI available through shared Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "forecast Swagger Try-it-out stays on Gateway origin",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "weather OpenAPI available through shared Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "weather Swagger Try-it-out stays on Gateway origin",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "alert OpenAPI available through shared Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "alert Swagger Try-it-out stays on Gateway origin",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "air-quality OpenAPI available through shared Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "air-quality Swagger Try-it-out stays on Gateway origin",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "user OpenAPI available through shared Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "user Swagger Try-it-out stays on Gateway origin",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "datahub OpenAPI available through shared Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "datahub Swagger Try-it-out stays on Gateway origin",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Unified Swagger lists all seven services",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Swagger UI served by shared Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Default strategy logged as RoundRobinLoadBalancer",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Default Round Robin reaches both registered Forecast instances",
+      "passed": true,
+      "evidence": {
+        "selectedPorts": [
+          "8212",
+          "8232",
+          "8212",
+          "8232",
+          "8212",
+          "8232",
+          "8212",
+          "8232"
+        ]
+      }
+    },
+    {
+      "name": "Random enabled only for Forecast; other services RoundRobin",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Random Gateway reached both actual Forecast instances",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Activity update survives process restart",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Forecast update survives process restart",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Activity DELETE through Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Forecast DELETE through Gateway",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Deleted Forecast returns 404",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Exported Postman collection executed successfully with Newman",
+      "passed": true,
+      "evidence": {
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "Unified Swagger portal captured from real browser",
+      "passed": true,
+      "evidence": {
+        "output": "Seven service options verified and portal screenshot captured\n",
+        "error": ""
+      }
+    },
+    {
+      "name": "Forecast outage returns explicit degraded 503",
+      "passed": true,
+      "evidence": [
+        {
+          "status": 503,
+          "body": {
+            "message": "Forecast temporarily unavailable; no forecast was generated.",
+            "service": "forecast-service",
+            "degraded": true
+          }
+        },
+        {
+          "status": 503,
+          "body": {
+            "message": "Forecast temporarily unavailable; no forecast was generated.",
+            "service": "forecast-service",
+            "degraded": true
+          }
+        },
+        {
+          "status": 503,
+          "body": {
+            "message": "Forecast temporarily unavailable; no forecast was generated.",
+            "service": "forecast-service",
+            "degraded": true
+          }
+        },
+        {
+          "status": 503,
+          "body": {
+            "message": "Forecast temporarily unavailable; no forecast was generated.",
+            "service": "forecast-service",
+            "degraded": true
+          }
+        },
+        {
+          "status": 503,
+          "body": {
+            "message": "Forecast temporarily unavailable; no forecast was generated.",
+            "service": "forecast-service",
+            "degraded": true
+          }
+        },
+        {
+          "status": 503,
+          "body": {
+            "message": "Forecast temporarily unavailable; no forecast was generated.",
+            "service": "forecast-service",
+            "degraded": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Circuit breaker opens and rejects further calls",
+      "passed": true,
+      "evidence": {
+        "successfulCalls": 2,
+        "failedCalls": 2,
+        "state": "OPEN",
+        "notPermittedCalls": 4,
+        "name": "forecastRead"
+      }
+    },
+    {
+      "name": "Circuit breaker recovers to CLOSED after Forecast restart",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "datahubStatus": "remote branch identical to main; scaffold only",
+  "startedAt": "2026-12-02T17:37:25.512910+00:00",
+  "passed": true,
+  "finishedAt": "2026-12-02T17:40:07.205596+00:00"
+}

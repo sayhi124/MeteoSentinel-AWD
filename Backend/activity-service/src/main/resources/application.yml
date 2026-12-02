@@ -73,6 +73,9 @@ activity:
     api-key: ${QDRANT_API_KEY:${DATABASE_API_KEY:}}
     timeout: 2s
     health-enabled: false
+springdoc:
+  paths-to-match: /api/activities/**
+
 ---
 spring:
   config:

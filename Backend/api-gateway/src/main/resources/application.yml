@@ -9,6 +9,36 @@ spring:
       server:
         webflux:
           routes:
+            - id: weather-openapi
+              uri: lb://weather-service
+              predicates:
+                - Path=/openapi/weather
+              filters:
+                - SetPath=/v3/api-docs
+            - id: alert-openapi
+              uri: lb://alert-service
+              predicates:
+                - Path=/openapi/alert
+              filters:
+                - SetPath=/v3/api-docs
+            - id: air-quality-openapi
+              uri: lb://air-quality-service
+              predicates:
+                - Path=/openapi/air-quality
+              filters:
+                - SetPath=/v3/api-docs
+            - id: user-openapi
+              uri: lb://user-service
+              predicates:
+                - Path=/openapi/user
+              filters:
+                - SetPath=/v3/api-docs
+            - id: datahub-openapi
+              uri: lb://datahub-service
+              predicates:
+                - Path=/openapi/datahub
+              filters:
+                - SetPath=/v3/api-docs
             - id: activity-openapi
               uri: lb://activity-service
               predicates:
@@ -25,6 +55,17 @@ spring:
               uri: lb://weather-service
               predicates:
                 - Path=/api/weather,/api/weather/**
+            - id: forecast-read-resilient
+              uri: lb://forecast-service
+              predicates:
+                - Path=/api/forecasts,/api/forecasts/**
+                - Method=GET
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: forecastRead
+                    fallbackUri: forward:/fallback/forecast
+                    statusCodes: [500, 502, 503, 504]
             - id: forecast-service
               uri: lb://forecast-service
               predicates:
@@ -69,6 +110,16 @@ springdoc:
   swagger-ui:
     disable-swagger-default-url: true
     urls:
+      - name: Weather
+        url: /openapi/weather
+      - name: Alert
+        url: /openapi/alert
+      - name: Air-Quality
+        url: /openapi/air-quality
+      - name: User
+        url: /openapi/user
+      - name: Datahub
+        url: /openapi/datahub
       - name: Activity
         url: /openapi/activity
       - name: Forecast
@@ -76,6 +127,22 @@ springdoc:
 logging:
   level:
     org.springframework.cloud.gateway.filter.ReactiveLoadBalancerClientFilter: TRACE
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      forecastRead:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 4
+        minimum-number-of-calls: 4
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 5s
+        permitted-number-of-calls-in-half-open-state: 2
+        event-consumer-buffer-size: 100
+  timelimiter:
+    instances:
+      forecastRead:
+        timeout-duration: 4s
 
 ---
 spring:

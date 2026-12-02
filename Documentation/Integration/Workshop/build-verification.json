@@ -1,0 +1,95 @@
+{
+  "verifiedAt": "2026-12-02T17:40:26.642771+00:00",
+  "command": "mvn -B -ntp verify",
+  "tests": 33,
+  "failures": 0,
+  "suites": [
+    {
+      "name": "tn.esprit.meteosentinel.ActivityBusinessTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "tn.esprit.meteosentinel.ActivityObservabilityIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "tn.esprit.meteosentinel.DesignControllerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "tn.esprit.meteosentinel.observability.QdrantHealthIndicatorTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "tn.esprit.meteosentinel.observability.RequestCorrelationFilterTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "tn.esprit.meteosentinel.ObservabilitySecurityIntegrationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "tn.esprit.meteosentinel.DesignControllerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "tn.esprit.meteosentinel.DesignControllerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "tn.esprit.meteosentinel.ForecastCircuitBreakerIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "tn.esprit.meteosentinel.ForecastLoadBalancerIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "tn.esprit.meteosentinel.DesignControllerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "tn.esprit.service_forecast.ServiceForecastApplicationTests",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "tn.esprit.meteosentinel.DesignControllerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "name": "tn.esprit.meteosentinel.DesignControllerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "baselineCommit": "5c3e0fa89e4d7291a2d30707ad3ce1d4c98d6c01",
+  "localUncommittedChanges": true,
+  "pushed": false
+}

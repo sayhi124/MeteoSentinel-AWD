@@ -15,4 +15,5 @@ if not (runtime/'mongod.exe').exists():
         name=next(n for n in z.namelist() if n.endswith('/bin/mongod.exe'))
         (runtime/'mongod.exe').write_bytes(z.read(name))
     (runtime/'source.json').write_text(json.dumps(archive,indent=2))
-print('Local Qdrant and MongoDB runtimes ready. Nothing was installed as a system service.')
+subprocess.run(['npm.cmd','install','--prefix',str(ROOT/'.tools/postman'),'newman@6.2.1','playwright-core@1.65.2'],cwd=ROOT,check=True)
+print('Local database runtimes, Newman and browser capture tools ready. Nothing was installed as a system service.')

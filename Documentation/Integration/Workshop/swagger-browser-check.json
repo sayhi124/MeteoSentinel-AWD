@@ -1,0 +1,15 @@
+{
+  "services": [
+    "Activity",
+    "Air-Quality",
+    "Alert",
+    "Datahub",
+    "Forecast",
+    "User",
+    "Weather"
+  ],
+  "url": "http://127.0.0.1:8180/swagger-ui/index.html?urls.primaryName=Forecast",
+  "tryItOutUrl": "http://127.0.0.1:8180/api/activities?limit=20",
+  "tryItOutStatus": 200,
+  "passed": true
+}

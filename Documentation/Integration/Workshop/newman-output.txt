@@ -1,0 +1,143 @@
+newman
+
+MeteoSentinel Team Integration
+
+→ Activity create
+  POST http://127.0.0.1:8180/api/activities [201 Created, 813B, 755ms]
+  √  HTTP 201
+  √  Created activity has an ID
+
+→ Activity list
+  GET http://127.0.0.1:8180/api/activities [200 OK, 774B, 36ms]
+  √  HTTP 200
+  √  Created activity listed
+
+→ Activity read
+  GET http://127.0.0.1:8180/api/activities/1d2446ea-37d7-4fec-9467-55fbc7c566fb [200 OK, 744B, 31ms]
+  √  HTTP 200
+  √  Correct activity returned
+
+→ Activity update
+  PUT http://127.0.0.1:8180/api/activities/1d2446ea-37d7-4fec-9467-55fbc7c566fb [200 OK, 744B, 287ms]
+  √  HTTP 200
+  √  Duration updated
+
+→ Activity delete
+  DELETE http://127.0.0.1:8180/api/activities/1d2446ea-37d7-4fec-9467-55fbc7c566fb [204 No Content, 320B, 104ms]
+  √  HTTP 204
+
+→ Forecast create
+  POST http://127.0.0.1:8180/api/forecasts/TUNIS/runs [201 Created, 568B, 200ms]
+  √  HTTP 201
+  √  Forecast city
+
+→ Forecast current
+  GET http://127.0.0.1:8180/api/forecasts/TUNIS [200 OK, 489B, 24ms]
+  √  HTTP 200
+
+→ Forecast history
+  GET http://127.0.0.1:8180/api/forecasts/TUNIS/runs [200 OK, 491B, 58ms]
+  √  HTTP 200
+
+→ Forecast read
+  GET http://127.0.0.1:8180/api/forecasts/TUNIS/runs/a3d891a1-381f-458d-a180-033f57a331df [200 OK, 489B, 27ms]
+  √  HTTP 200
+  √  Correct forecast returned
+
+→ Forecast update
+  PUT http://127.0.0.1:8180/api/forecasts/TUNIS/runs/a3d891a1-381f-458d-a180-033f57a331df [200 OK, 489B, 53ms]
+  √  HTTP 200
+  √  Forecast hours persisted
+
+→ Forecast delete
+  DELETE http://127.0.0.1:8180/api/forecasts/TUNIS/runs/a3d891a1-381f-458d-a180-033f57a331df [204 No Content, 264B, 22ms]
+  √  HTTP 204
+
+→ DataHub design only
+  GET http://127.0.0.1:8180/api/datahub/design [200 OK, 511B, 23ms]
+  √  HTTP 200
+  √  DataHub design body
+
+→ DataHub business pending
+  GET http://127.0.0.1:8180/api/datahub [501 Not Implemented, 516B, 20ms]
+  √  HTTP 501
+
+→ Activity OpenAPI
+  GET http://127.0.0.1:8180/openapi/activity [200 OK, 4.67kB, 437ms]
+  √  HTTP 200
+  √  Try-it-out uses Gateway origin
+
+→ Forecast OpenAPI
+  GET http://127.0.0.1:8180/openapi/forecast [200 OK, 3.82kB, 328ms]
+  √  HTTP 200
+  √  Try-it-out uses Gateway origin
+
+→ Weather design
+  GET http://127.0.0.1:8180/api/weather/design [200 OK, 506B, 53ms]
+  √  HTTP 200
+  √  Design contract
+
+→ Alert design
+  GET http://127.0.0.1:8180/api/alerts/design [200 OK, 505B, 49ms]
+  √  HTTP 200
+  √  Design contract
+
+→ Air quality design
+  GET http://127.0.0.1:8180/api/air-quality/design [200 OK, 513B, 57ms]
+  √  HTTP 200
+  √  Design contract
+
+→ User design
+  GET http://127.0.0.1:8180/api/users/design [200 OK, 502B, 46ms]
+  √  HTTP 200
+  √  Design contract
+
+→ weather OpenAPI
+  GET http://127.0.0.1:8180/openapi/weather [200 OK, 710B, 16ms]
+  √  OpenAPI 200
+  √  OpenAPI schema
+  √  Try-it-out uses Gateway origin
+
+→ alert OpenAPI
+  GET http://127.0.0.1:8180/openapi/alert [200 OK, 707B, 15ms]
+  √  OpenAPI 200
+  √  OpenAPI schema
+  √  Try-it-out uses Gateway origin
+
+→ air-quality OpenAPI
+  GET http://127.0.0.1:8180/openapi/air-quality [200 OK, 718B, 15ms]
+  √  OpenAPI 200
+  √  OpenAPI schema
+  √  Try-it-out uses Gateway origin
+
+→ user OpenAPI
+  GET http://127.0.0.1:8180/openapi/user [200 OK, 705B, 15ms]
+  √  OpenAPI 200
+  √  OpenAPI schema
+  √  Try-it-out uses Gateway origin
+
+→ datahub OpenAPI
+  GET http://127.0.0.1:8180/openapi/datahub [200 OK, 710B, 25ms]
+  √  OpenAPI 200
+  √  OpenAPI schema
+  √  Try-it-out uses Gateway origin
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                 24 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                 24 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  0 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 48 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 4.2s                                          │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 13.34kB (approx)                             │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 112ms [min: 15ms, max: 755ms, s.d.: 173ms] │
+└───────────────────────────────────────────────────────────────────┘

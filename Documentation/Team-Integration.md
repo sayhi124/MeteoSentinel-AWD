@@ -1,6 +1,6 @@
 # Version intégrée de l'équipe
 
-Branche : `feature/team-integration`. Répertoire local : `D:\MeteoSentinel-Integration`.
+Version commune : `main` (préparée initialement dans `feature/team-integration`). Répertoire local : `D:\MeteoSentinel-Integration`.
 
 ## Origine et différences
 

@@ -2,7 +2,7 @@
   "info": {
     "name": "MeteoSentinel Team Integration",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Run in order. Gateway must be running with real databases; test records are deleted. DataHub remains a scaffold."
+    "description": "Gateway workshop: actual Activity and Forecast CRUD; design contracts for the five scaffold services. Run in order, local integration mode. Test-created records are deleted."
   },
   "variable": [
     {
@@ -47,7 +47,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
-              "if(pm.response.code===201) pm.collectionVariables.set(\"activityId\",pm.response.json().id);"
+              "if(pm.response.code===201) pm.collectionVariables.set(\"activityId\",pm.response.json().id);",
+              "pm.test(\"Created activity has an ID\",()=>pm.expect(pm.response.json().id).to.match(/^[0-9a-f-]{36}$/));"
             ]
           }
         }
@@ -66,7 +67,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Created activity listed\",()=>pm.expect(pm.response.json().items.map(a=>a.id)).to.include(pm.collectionVariables.get(\"activityId\")));"
             ]
           }
         }
@@ -85,7 +87,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Correct activity returned\",()=>pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get(\"activityId\")));"
             ]
           }
         }
@@ -118,7 +121,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Duration updated\",()=>pm.expect(pm.response.json().details.durationMinutes).to.eql(45));"
             ]
           }
         }
@@ -171,7 +175,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
-              "if(pm.response.code===201) pm.collectionVariables.set(\"forecastId\",pm.response.json().id);"
+              "if(pm.response.code===201) pm.collectionVariables.set(\"forecastId\",pm.response.json().id);",
+              "pm.test(\"Forecast city\",()=>pm.expect(pm.response.json().cityCode).to.eql(\"TUNIS\"));"
             ]
           }
         }
@@ -228,7 +233,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Correct forecast returned\",()=>pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get(\"forecastId\")));"
             ]
           }
         }
@@ -261,7 +267,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Forecast hours persisted\",()=>pm.expect(pm.response.json().hours[0].apparentC).to.eql(20));"
             ]
           }
         }
@@ -299,7 +306,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"DataHub design body\",()=>pm.expect(pm.response.json().service).to.eql(\"datahub-service\"));"
             ]
           }
         }
@@ -337,7 +345,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Try-it-out uses Gateway origin\",()=>pm.expect(pm.response.json().servers[0].url).to.eql(\"/\"));"
             ]
           }
         }
@@ -356,7 +365,193 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Try-it-out uses Gateway origin\",()=>pm.expect(pm.response.json().servers[0].url).to.eql(\"/\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Weather design",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/weather/design"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Design contract\",()=>pm.expect(pm.response.json().businessImplemented).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alert design",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/alerts/design"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Design contract\",()=>pm.expect(pm.response.json().businessImplemented).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Air quality design",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/air-quality/design"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Design contract\",()=>pm.expect(pm.response.json().businessImplemented).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "User design",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/users/design"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Design contract\",()=>pm.expect(pm.response.json().businessImplemented).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "weather OpenAPI",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/openapi/weather"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"OpenAPI 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"OpenAPI schema\",()=>pm.expect(pm.response.json()).to.have.property(\"openapi\"));",
+              "pm.test(\"Try-it-out uses Gateway origin\",()=>pm.expect(pm.response.json().servers[0].url).to.eql(\"/\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "alert OpenAPI",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/openapi/alert"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"OpenAPI 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"OpenAPI schema\",()=>pm.expect(pm.response.json()).to.have.property(\"openapi\"));",
+              "pm.test(\"Try-it-out uses Gateway origin\",()=>pm.expect(pm.response.json().servers[0].url).to.eql(\"/\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "air-quality OpenAPI",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/openapi/air-quality"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"OpenAPI 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"OpenAPI schema\",()=>pm.expect(pm.response.json()).to.have.property(\"openapi\"));",
+              "pm.test(\"Try-it-out uses Gateway origin\",()=>pm.expect(pm.response.json().servers[0].url).to.eql(\"/\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "user OpenAPI",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/openapi/user"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"OpenAPI 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"OpenAPI schema\",()=>pm.expect(pm.response.json()).to.have.property(\"openapi\"));",
+              "pm.test(\"Try-it-out uses Gateway origin\",()=>pm.expect(pm.response.json().servers[0].url).to.eql(\"/\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "datahub OpenAPI",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/openapi/datahub"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"OpenAPI 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"OpenAPI schema\",()=>pm.expect(pm.response.json()).to.have.property(\"openapi\"));",
+              "pm.test(\"Try-it-out uses Gateway origin\",()=>pm.expect(pm.response.json().servers[0].url).to.eql(\"/\"));"
             ]
           }
         }
