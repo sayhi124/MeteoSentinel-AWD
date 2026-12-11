@@ -6,6 +6,8 @@ spring:
     name: air-quality-service
   profiles:
     default: local
+  config:
+    import: "configserver:${CONFIG_SERVER_URL:http://127.0.0.1:8889}"
   rabbitmq:
     listener:
       simple:
@@ -19,11 +21,21 @@ eureka:
     service-url:
       defaultZone: ${EUREKA_URL:http://127.0.0.1:8762/eureka/}
     registry-fetch-interval-seconds: 5
+    instance-info-replication-interval-seconds: 5
+    healthcheck:
+      enabled: true
   instance:
     prefer-ip-address: true
     ip-address: ${SERVICE_IP:127.0.0.1}
     lease-renewal-interval-in-seconds: 10
 management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,loggers
+  endpoint:
+    health:
+      show-details: always
   health:
     rabbit:
       enabled: false
@@ -33,34 +45,15 @@ management:
       enabled: false
     db:
       enabled: false
-  endpoints:
-    web:
-      exposure:
-        include: health,info
   info:
     env:
       enabled: true
 info:
+  app:
+    name: air-quality-service
+    version: 1.0.0
+    description: Microservice de qualité de l'air
+    team: your team name
   stage: Validation 1 — squelette de conception
   service: air-quality-service
   businessImplemented: false
-
-springdoc:
-  paths-to-match: /api/air-quality/**
-
----
-spring:
-  config:
-    activate:
-      on-profile: "!integration"
-    import: "configserver:${CONFIG_SERVER_URL:http://127.0.0.1:8889}"
----
-spring:
-  config:
-    activate:
-      on-profile: integration
-  cloud:
-    config:
-      enabled: false
-      import-check:
-        enabled: false
