@@ -12,11 +12,11 @@ ClickHouse : stockage en colonnes et agrégats par ville/date/horizon sur évén
 
 Modèle logique : EventLog(eventId UUID, eventType, occurredAt, source, aggregateId, schemaVersion, payload, receivedAt) ENGINE ReplacingMergeTree(receivedAt) ORDER BY eventId ; ForecastEvaluation(runId, validAt, horizonHours, variable, referenceKind, absError).
 
-## API prévue
+## API
 
-GET /api/datahub/quality → 200,400,401 ; GET /api/datahub/forecast-errors → 200,400,401,422 ; GET /api/datahub/events → 200,400,401.
+L’API CRUD locale en mémoire prend en charge POST, GET (collection et UUID), PUT et DELETE pour `/api/datahub/events` et `/api/datahub/quality`. La création génère un identifiant s’il est omis. Les entrées invalides renvoient 400 et une ressource absente renvoie 404.
 
-Ces URI décrivent la cible à développer après validation. Seuls `/api/datahub/design` et Actuator sont réellement servis en S4. Les autres chemins du service renvoient 501. Réponses d’erreur structurées, validation de l’identité et des entrées à implémenter avec le métier.
+`/api/datahub/forecast-errors` reste planifié et renvoie 501. `/api/datahub/design` et Actuator sont également disponibles. Les erreurs utilisent le format structuré Problem Details.
 
 ## Appelants, appelés et échanges
 
@@ -28,4 +28,4 @@ Panne : Acquittement RabbitMQ après écriture réussie ; redélivrance et dédu
 
 ## Projet et configuration
 
-Projet Java 17/Spring Boot indépendant dans `Backend/datahub-service`. Modèles de conception Java, interfaces Feign le cas échéant, configuration centralisée et tests du contrat de squelette. Le profil local démarre sans bases externes ; aucune connexion métier n’est revendiquée. Le profil `databases` prépare le moteur prévu ; Docker reste à vérifier sur une machine équipée.
+Projet Java 17/Spring Boot indépendant dans `Backend/datahub-service`. Les dépôts du CRUD local utilisent un stockage en mémoire et ne revendiquent pas la persistance ClickHouse. Le profil `databases` prépare le moteur prévu ; Docker reste à vérifier sur une machine équipée.

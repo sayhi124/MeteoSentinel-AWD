@@ -4,7 +4,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.http.*;
 @RestController
 public class DesignController {
- @GetMapping("/api/datahub/design") public Map<String,Object> design(){return Map.of("service","datahub-service","owner","Toute l’équipe","database","datahub_db","databaseType","ClickHouse","stage","VALIDATION_1_SKELETON","businessImplemented",false,"databaseConnected",false);}
+ @GetMapping("/api/datahub/design") public Map<String,Object> design(){return Map.of("service","datahub-service","owner","Toute l’équipe","database","datahub_db","databaseType","ClickHouse","stage","CRUD_IN_MEMORY","businessImplemented",true,"databaseConnected",false);}
  @RequestMapping(value={"/api/datahub","/api/datahub/**"})
  @io.swagger.v3.oas.annotations.Hidden
  @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode="501",description="Business implementation pending")

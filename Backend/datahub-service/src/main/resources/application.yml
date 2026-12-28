@@ -41,9 +41,9 @@ management:
     env:
       enabled: true
 info:
-  stage: Validation 1 — squelette de conception
+  stage: In-memory CRUD
   service: datahub-service
-  businessImplemented: false
+  businessImplemented: true
 
 springdoc:
   paths-to-match: /api/datahub/**
@@ -53,7 +53,7 @@ spring:
   config:
     activate:
       on-profile: "!integration"
-    import: "configserver:${CONFIG_SERVER_URL:http://127.0.0.1:8889}"
+    import: "optional:configserver:${CONFIG_SERVER_URL:http://127.0.0.1:8889}"
 ---
 spring:
   config:
