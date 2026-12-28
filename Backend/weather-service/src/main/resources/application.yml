@@ -2,6 +2,9 @@ server:
   port: 8211
   address: ${BIND_ADDRESS:127.0.0.1}
 spring:
+  sql:
+    init:
+      mode: always
   application:
     name: weather-service
   profiles:
@@ -9,8 +12,18 @@ spring:
   rabbitmq:
     listener:
       simple:
-        auto-startup: false
-    dynamic: false
+        retry:
+          enabled: true
+          max-attempts: 5
+          initial-interval: 1s
+          multiplier: 2
+        default-requeue-rejected: false
+        auto-startup: ${EVENTS_ENABLED:true}
+    dynamic: ${EVENTS_ENABLED:true}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
 security:
   issuer: ${OIDC_ISSUER:http://localhost:8088/realms/meteosentinel}
   jwk-set-uri: ${OIDC_JWKS:http://localhost:8088/realms/meteosentinel/protocol/openid-connect/certs}
@@ -29,8 +42,6 @@ management:
       enabled: false
     mongo:
       enabled: false
-    redis:
-      enabled: false
     db:
       enabled: false
   endpoints:
@@ -41,9 +52,9 @@ management:
     env:
       enabled: true
 info:
-  stage: Validation 1 — squelette de conception
+  stage: Services métier
   service: weather-service
-  businessImplemented: false
+  businessImplemented: true
 
 springdoc:
   paths-to-match: /api/weather/**

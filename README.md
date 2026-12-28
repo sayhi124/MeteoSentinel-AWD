@@ -1,80 +1,52 @@
-# MétéoSentinel — Validation 1 / AWD
+# MétéoSentinel — weather-service
 
-**Version intégrée : `main`.** [Comparaison des branches et configuration commune](Documentation/Team-Integration.md), [Gateway, Swagger et preuves de test](Documentation/API-Gateway-Workshop.md). Activity et Forecast disposent de CRUD persistants ; DataHub reste au niveau du socle publié. Les paragraphes S4 ci-dessous décrivent la livraison historique initiale.
+Responsable : **Nour Maroufi**. Base : **PostgreSQL**. Java 17, Spring Boot 3.5.16, Spring Cloud 2025.0.1. Port interne : 8211.
 
-Une plateforme de choix d’activités et de créneaux expliqués à partir de météo, qualité de l’air et préférences. **S4 : conception et projets initialisés, pas un produit terminé.** Le métier commence après validation de l’enseignant. Les routes métier retournent volontairement **501 Not Implemented** ; le portail montre la conception et l’état réel des services.
+## Contenu livré
 
-## Équipe et données exclusives
+- `Backend/weather-service/` : code et tests de ce service uniquement.
+- `Backend/service-integration/` : bibliothèque commune nécessaire pour les événements, les appels REST et les rôles JWT. Ce n’est pas un autre microservice. La même copie est fournie dans les quatre paquets.
+- `pom.xml` : parent réduit pour construire ce paquet extrait. **Ne pas remplacer le pom.xml global de l’équipe par ce fichier.**
+- `Dockerfile`, `compose.yaml`, `.env.example`, scripts, collection Postman et exemple de données fictives.
 
-|Membre|Microservice|Moteur prévu|
-|---|---|---|
-|Nour Maroufi|Weather|PostgreSQL|
-|Dhia Borzli|Forecast|MongoDB|
-|Mohamed Hedi Bejaoui|Alert|Redis|
-|Kaouther Nalouti|Air Quality|MySQL|
-|Ahmed Ben Mahmoud|User|MariaDB|
-|Mohamed Aziz Sayhi|Activity|Qdrant (vectoriel)|
-|Toute l’équipe|DataHub|ClickHouse|
+## Fonctionnalités et configuration
 
-Nom du projet : MétéoSentinel. Six services individuels et un service commun DataHub.
+- CRUD persistant : POST/GET sur `/api/weather/{city}/history`, GET/PUT/DELETE sur cette route suivie de `/{id}`.
+- Eureka : nom `weather-service`, adresse IP découverte, identifiant d’instance unique ; Compose demande deux instances. Ne pas fixer le même instance-id pour deux processus.
+- Appel synchrone sortant : GET /api/weather/{city}/air-quality → Air Quality, mesure courante. Le jeton est transmis ; Spring Cloud LoadBalancer utilise Eureka ; Resilience4j entoure les appels.
+- Producteur RabbitMQ : WeatherUpdated : création, modification et suppression ; outbox SQL transactionnelle.
+- Consommateur RabbitMQ : AirQualityUpdated : contexte persistant dans context_messages ; EventArchived : accusé DataHub journalisé.
+- Exchange durable `meteo.events`, confirmations de publication, files durables et quarantaine. La livraison est au moins une fois ; ne pas supposer une livraison exactement une fois.
+- Keycloak : profil `secure`, validation JWT/JWKS, issuer, expiration et audience `meteosentinel-api`. Les écritures exigent le rôle `admin`. Le rôle doit être présent dans `realm_access.roles` dans le jeton du realm partagé.
+- OpenAPI : `/v3/api-docs` dans le service, `/openapi/weather` par le Gateway commun. Actuator : `/actuator/health`, `/actuator/info`.
+- Base dédiée, initialisation du schéma au démarrage selon le service, volume Docker persistant. Aucun mot de passe réel, token, fichier `.env`, cache IDE ou dossier `target` n’est inclus.
 
-## Structure
+## Construire avant le push
 
-```
-Backend/                  7 projets métier + Gateway + Eureka + Config Server
-Frontend/                 portail React de conception
-Documentation/
-  Presentation/           présentation PPTX/PDF
-  Diagrams/               architecture globale, UML et séquences
-  Services/               modèles, API, échanges et pannes de chaque service
-  Evaluation/             vérifications techniques
-README.md
-```
+Extraire le ZIP, ouvrir ce dossier dans IntelliJ comme projet Maven, puis exécuter `mvn -B verify` à sa racine (Java 17 et Maven requis). Le Dockerfile reconstruit l’application depuis les sources ; il n’utilise pas de JAR privé préinstallé.
 
-## Architecture
+## Intégrer au dépôt de l’équipe
 
-React → Spring Cloud Gateway → services Spring Boot. Eureka : découverte ; Config Server : configuration ; Keycloak : identité/JWT ; OpenFeign : REST ; RabbitMQ : événements. Chaque service possède son propre moteur et ses credentials. [Architecture complète](Documentation/Architecture.md) · [Diagramme global](Documentation/Diagrams/architecture-globale.png) · [Source modifiable](Documentation/Diagrams/architecture-globale.mmd) · [Interactions et pannes](Documentation/Interactions.md).
+1. Partir d’un clone à jour du dépôt public et conserver ses propres changements dans un commit ou un stash.
+2. Exécuter `powershell -File scripts/apply-to-team.ps1 -RepositoryPath D:\chemin\MeteoSentinel-AWD` depuis le paquet. Le script copie uniquement ce service, ajoute sa documentation et garde une sauvegarde locale des fichiers remplacés.
+3. La bibliothèque commune doit être intégrée une seule fois. Si le script indique qu’elle diffère ou manque, coordonner ce changement ; l’option `-InstallSharedSupport` copie la bibliothèque et ajoute son module Maven sans supprimer les autres modules. Ne pas réimporter quatre versions concurrentes de cette bibliothèque.
+4. Dans le dépôt de l’équipe : `mvn -pl Backend/weather-service -am verify`, puis `git diff`.
+5. Ajouter seulement `Backend/weather-service` et `Documentation/Member-Packages/weather-service.md`. Pour la première intégration commune seulement, ajouter aussi `Backend/service-integration` et le changement du `pom.xml` global. Faire un commit explicite, puis pousser sur la branche convenue par l’équipe. Ce paquet et le script n’effectuent aucun push.
 
-Activity utilise Qdrant pour la similarité sémantique du catalogue ; la pertinence vectorielle est distincte des contraintes météo numériques. DataHub commun utilise ClickHouse pour la traçabilité et les agrégats. Ces fonctions sont conçues, pas développées au stade S4.
+Le script préserve les autres dossiers métier, le Frontend, Eureka et Gateway. Il n’efface pas les fichiers supplémentaires déjà présents dans le service ; examiner les éventuels fichiers obsolètes dans le diff.
 
-## Lancement local — Windows / PowerShell
+## Lancer la partie personnelle avec l’infrastructure commune
 
-Pour le travail du chapitre 4 sur **Activity Service** : [découverte Eureka et observabilité](Documentation/Activity-Discovery-Observability.md). Le laboratoire démarre deux instances Activity, un registre Eureka et Qdrant réel, avec une vérification automatisée des pannes et de la reprise.
+Ce paquet n’est pas la plateforme complète : Eureka, Config Server, RabbitMQ, Keycloak et Gateway doivent déjà tourner sur le réseau Docker de l’équipe. Les autres services appelés doivent être présents pour les appels synchrones. Le réseau par défaut est `meteosentinel-complete_backend` ; adapter `TEAM_NETWORK` si nécessaire.
 
-Prérequis : JDK 17, Maven 3.6.3+, Node 22 pour reconstruire le portail, accès initial à Maven Central et npm.
+Copier `.env.example` vers `.env`, choisir les mots de passe de cette base et renseigner le mot de passe du RabbitMQ partagé. Ne pas pousser `.env`. Sur le poste de l’intégrateur, arrêter d’abord les instances `weather-service` du Compose global avant de lancer ce remplacement pour éviter quatre instances et le mélange de deux bases. Les données de la base du paquet sont distinctes des données de la plateforme.
 
-```powershell
-cd Frontend
-npm ci
-npm run build
-cd ..
-mvn -B -ntp verify
-powershell -ExecutionPolicy Bypass -File scripts/start.ps1 -SkipBuild
-```
+Puis : `docker compose up -d --build`, `docker compose ps`. Vérifier dans Eureka deux nouvelles instances UP de `weather-service` et appeler l’API via le Gateway. `docker compose down` arrête ce paquet ; ne pas ajouter `-v` pour conserver ses données. Ne pas créer une seconde copie d’Eureka ou Keycloak.
 
-Ouvrir **http://127.0.0.1:8180**. Config Server : 8889 ; Eureka : 8762 ; services : 8211–8217. Les processus sont liés à 127.0.0.1. Le profil local est sans authentification et sans bases externes : il prouve uniquement démarrage, configuration et routage. Il ne prétend pas simuler le métier.
+## Données de démonstration et recette
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/verify.ps1
-powershell -ExecutionPolicy Bypass -File scripts/stop.ps1
-```
+Importer `Documentation/postman.collection.json`, fournir un token admin du realm partagé dans la variable locale `token`, puis exécuter la collection dans l’ordre. Le POST mémorise automatiquement `id` ; la suppression ne vise que cet ID. Les exemples portent la mention démonstration et ne représentent pas la météo réelle. Rafraîchir leurs dates avant un essai de recommandations. Ne pas exporter de token avec la collection.
 
-Laisser 30–90 secondes au démarrage et à l’enregistrement Eureka. Les journaux sont dans `.run/` et exclus de Git. Le script stop vérifie le chemin exact du JAR avant d’arrêter un processus.
+## État de vérification
 
-## Environnement Docker prévu
-
-`compose.yaml` prépare sept bases dédiées, RabbitMQ et Keycloak. Copier `.env.example` vers `.env`, remplir tous les secrets localement, puis `docker compose config` et `docker compose up --build`. Les profils `secure,databases` activent JWT et configuration des bases prévues ; les adaptateurs métier restent à développer. Le profil local ne prouve pas les connexions de ces moteurs. **Docker n’était pas installé sur la machine de préparation : le démarrage Compose n’est pas revendiqué comme vérifié.**
-
-## Documentation et suivi
-
-[Présentation](Documentation/Presentation/MeteoSentinel-Validation1.pptx) · [PDF](Documentation/Presentation/MeteoSentinel-Validation1.pdf) · [Dossier technique](Documentation/Dossier-Technique.pdf) · [Tâches](TASKS.md) · [Organisation Git](Documentation/Organisation-Git.md).
-
-Les modèles, API et communications sont décrits pour la phase de conception. Les fonctionnalités métier, la recherche vectorielle et les traitements asynchrones seront intégrés après validation.
-
-## Références techniques
-
-[Spring Cloud](https://spring.io/projects/spring-cloud/) · [Keycloak](https://www.keycloak.org/securing-apps/overview) · [Open-Meteo](https://open-meteo.com/en/docs) · [RabbitMQ](https://www.rabbitmq.com/docs/reliability) · [Qdrant](https://qdrant.tech/documentation/) · [ClickHouse](https://clickhouse.com/docs/).
-
-## État de vérification du rendu
-
-Le dépôt est public, les fichiers de présentation et le diagramme sont accessibles sans authentification, et les vérifications Maven/React réussissent dans GitHub Actions. Les sept tickets de revue sont dans [Issues](https://github.com/sayhi124/MeteoSentinel-AWD/issues). [Texte de dépôt Blackboard](Documentation/Blackboard-Rendu.txt).
+Les sources du projet ont été compilées ensemble. Le CRUD create/read/list/update de ce service a réussi sur sa vraie base pendant la recette d’intégration précédente. Une recette complète des appels entre services, des redémarrages et de l’interface reste en cours : des réponses 503 intermittentes du Gateway ont été observées. Les configurations ci-dessus sont présentes ; ce document ne certifie pas que tous les échanges de bout en bout sont validés. Voir `Documentation/build-verification.json` pour le résultat de la vérification indépendante de ce paquet lorsqu’il est disponible.

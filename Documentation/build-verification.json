@@ -1,0 +1,30 @@
+{
+  "service": "weather-service",
+  "verifiedAt": "2026-12-28T12:04:56.299338+00:00",
+  "mavenVerifyPassed": true,
+  "testSuites": [
+    {
+      "name": "tn.esprit.meteosentinel.DesignControllerTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "tn.esprit.meteosentinel.WeatherCrudTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "tests": 3,
+  "composeStaticChecksPassed": true,
+  "composeConfigPassed": null,
+  "composeNote": "Docker/WSL did not respond; JSON structure and service references were checked statically. Run docker compose --env-file .env.example config --quiet on the target workstation.",
+  "privateCredentialsAbsent": true,
+  "onlySelectedServiceAndSharedLibrary": true,
+  "runtimeEndToEndPassed": false,
+  "runtimeNote": "Runtime integration is still under investigation; prior Gateway 503 failures are not certified resolved by these package builds.",
+  "passed": true
+}
