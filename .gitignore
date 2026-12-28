@@ -1,6 +1,6 @@
 **/target/
 .run/
-data/
+/data/
 .env
 *.log
 *.zip

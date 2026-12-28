@@ -40,7 +40,7 @@ public class FileOutbox {
   return locked(()->{
    if(Files.exists(file(id))){Entry existing=read(id);if(!existing.activityId().equals(activity.id()))throw new ResponseStatusException(HttpStatus.CONFLICT,"Idempotency key already belongs to another activity");return existing;}
    try(var files=Files.list(directory)){if(files.filter(p->p.toString().endsWith(".json")).count()>=10000)throw unavailable();}catch(IOException e){throw unavailable();}
-   var envelope=mapper.valueToTree(Map.of("eventId",id,"eventType","ActivityPublished","schemaVersion",1,"producer","activity-service","occurredAt",Instant.now(),"payload",Map.of("activityId",activity.id(),"name",activity.details().name(),"category",activity.details().category(),"durationMinutes",activity.details().durationMinutes(),"tags",activity.details().tags())));
+   var envelope=mapper.valueToTree(Map.of("eventId",id,"eventType","ActivityPublished","schemaVersion",1,"producer","activity-service","occurredAt",Instant.now(),"correlationId",id.toString(),"cityCode","","dataVersion","1","payload",Map.of("activityId",activity.id(),"name",activity.details().name(),"category",activity.details().category(),"durationMinutes",activity.details().durationMinutes(),"tags",activity.details().tags())));
    Entry entry=new Entry(id,activity.id(),envelope,"PENDING",0,Instant.now());write(entry);return entry;
   });
  }

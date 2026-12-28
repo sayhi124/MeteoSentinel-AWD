@@ -1,0 +1,81 @@
+@startuml
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #356B68
+skinparam ArrowFontSize 14
+skinparam ArrowThickness 1.5
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam nodesep 40
+skinparam ranksep 55
+skinparam padding 10
+skinparam titleFontSize 26
+skinparam titleFontColor #123B3C
+skinparam footerFontColor #587574
+skinparam footerFontSize 12
+skinparam rectangleBackgroundColor #EDF5F1
+skinparam rectangleBorderColor #356B68
+skinparam componentBackgroundColor #EDF5F1
+skinparam componentBorderColor #356B68
+skinparam nodeBackgroundColor #F5F8FA
+skinparam nodeBorderColor #356B68
+skinparam databaseBackgroundColor #E2F0E7
+skinparam databaseBorderColor #236851
+skinparam packageBackgroundColor #FAFCFB
+skinparam packageBorderColor #8EAAA3
+skinparam classBackgroundColor #EDF5F1
+skinparam classBorderColor #356B68
+skinparam classHeaderBackgroundColor #D8EAE1
+skinparam usecaseBackgroundColor #EDF5F1
+skinparam usecaseBorderColor #356B68
+skinparam noteBackgroundColor #FFF7DD
+skinparam noteBorderColor #B7A571
+
+title DataHub · Qualité des données\nArchitecture physique
+
+left to right direction
+node "Poste Windows / WSL2 · Docker Engine" {
+ node "Infrastructure partagée" {
+  component "Gateway :8180\nReact + API" as gw
+  component "Eureka :8762" as eu
+  component "Config Server :8889" as cfg
+  component "Keycloak :8080\nhôte :8088" as kc
+  queue "RabbitMQ :5672" as mq
+ }
+ node "Domaine DataHub" as svc {
+  node "Conteneur instance 1" {
+   component "DataHub :8217\ninstance-id unique" as r1
+  }
+  node "Conteneur instance 2" {
+   component "DataHub :8217\ninstance-id unique" as r2
+  }
+  database "ClickHouse :8123\ndatahub_db\n1 conteneur / volume persistant" as db
+ }
+ component "Services pairs\nActivity" as peers
+ 
+}
+actor Navigateur as browser
+browser --> gw : localhost:8180
+browser --> kc : authentification
+gw --> r1 : HTTP · répartition de charge
+gw --> r2 : HTTP
+r1 --> db : HTTP :8123
+r2 --> db : HTTP :8123
+svc ..> eu : 2 inscriptions / heartbeats
+svc ..> cfg : configuration des 2 instances
+svc ..> kc : JWKS / JWT local
+svc <--> mq : publication / consommation
+svc --> peers : REST par découverte
+r1 -[hidden]down-> r2
+note bottom of db
+Responsabilité : Toute l’équipe.
+Base réservée à DataHub ; aucun accès direct aux bases des pairs.
+Les deux répliques partagent cette base ; la base elle-même n’est pas répliquée.
+end note
+footer MétéoSentinel | Architecture Web Distribuée
+@enduml

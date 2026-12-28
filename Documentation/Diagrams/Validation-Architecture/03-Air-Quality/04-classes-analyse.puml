@@ -1,0 +1,90 @@
+@startuml
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #356B68
+skinparam ArrowFontSize 14
+skinparam ArrowThickness 1.5
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam nodesep 40
+skinparam ranksep 55
+skinparam padding 10
+skinparam titleFontSize 26
+skinparam titleFontColor #123B3C
+skinparam footerFontColor #587574
+skinparam footerFontSize 12
+skinparam rectangleBackgroundColor #EDF5F1
+skinparam rectangleBorderColor #356B68
+skinparam componentBackgroundColor #EDF5F1
+skinparam componentBorderColor #356B68
+skinparam nodeBackgroundColor #F5F8FA
+skinparam nodeBorderColor #356B68
+skinparam databaseBackgroundColor #E2F0E7
+skinparam databaseBorderColor #236851
+skinparam packageBackgroundColor #FAFCFB
+skinparam packageBorderColor #8EAAA3
+skinparam classBackgroundColor #EDF5F1
+skinparam classBorderColor #356B68
+skinparam classHeaderBackgroundColor #D8EAE1
+skinparam usecaseBackgroundColor #EDF5F1
+skinparam usecaseBorderColor #356B68
+skinparam noteBackgroundColor #FFF7DD
+skinparam noteBorderColor #B7A571
+
+title Air Quality · Qualité de l’air\nClasses d’analyse
+
+left to right direction
+hide methods
+class "MesureAir" as M <<mesure persistée>> {
+ id : UUID
+ cityCode : String
+ validAt : Instant
+ fetchedAt : Instant
+ source : String
+europeanAqi : Double
+pm25 : Double
+pm10 : Double
+}
+class "EvenementDomaine" as E <<outbox SQL>> {
+ eventId : UUID
+ eventType : String
+ schemaVersion : Integer
+ producer : String
+ occurredAt : Instant
+ correlationId : String [0..1]
+ cityCode : String
+ dataVersion : String [0..1]
+ payload : Object
+}
+class "EvolutionMesure" as P <<payload événement>> {
+ id : UUID
+ operation : created | updated | deleted
+ currentAvailable : Boolean
+ measurement : ObjetMesure [0..1]
+}
+class "ContexteRecu" as C <<context_messages>> {
+ contextKey : String
+ body : Object
+}
+class "VersionPrevision" as X <<contrat externe>>
+E "1" *-- "1" P : payload
+P ..> M : mesure courante effective
+C ..> X : snapshot distant
+M ..> X : référence par ville / API
+note bottom of M
+MeasurementStore : pas une entité JPA dédiée.
+Table measurements : id, city, valid_ms, body JSON.
+Mesure courante : ordre temporel, pas ordre d’arrivée des imports.
+end note
+note bottom of P
+id = ligne modifiée ; measurement peut être une autre ligne.
+Suppression → dernière mesure restante si elle existe.
+Outbox : event_outbox(id, body), transactionnelle avec la mesure.
+end note
+footer MétéoSentinel | Architecture Web Distribuée
+@enduml

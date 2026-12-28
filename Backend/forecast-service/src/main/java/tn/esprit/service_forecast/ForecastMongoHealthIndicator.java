@@ -7,7 +7,8 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Component;
 
 @Component("forecastMongo")
-public class ForecastMongoHealthIndicator extends AbstractHealthIndicator {
+public class
+ForecastMongoHealthIndicator extends AbstractHealthIndicator {
     private final MongoTemplate mongoTemplate;
 
     public ForecastMongoHealthIndicator(MongoTemplate mongoTemplate) {

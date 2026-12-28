@@ -1,0 +1,122 @@
+[
+  {
+    "scope": "00-General",
+    "type": "Architecture physique",
+    "source": "00-General/01-architecture-physique.puml"
+  },
+  {
+    "scope": "00-General",
+    "type": "Architecture logique",
+    "source": "00-General/02-architecture-logique.puml"
+  },
+  {
+    "scope": "00-General",
+    "type": "Cas d’utilisation",
+    "source": "00-General/03-cas-utilisation.puml"
+  },
+  {
+    "scope": "00-General",
+    "type": "Classes d’analyse",
+    "source": "00-General/04-classes-analyse.puml"
+  },
+  {
+    "scope": "01-Forecast",
+    "type": "Architecture physique",
+    "source": "01-Forecast/01-architecture-physique.puml"
+  },
+  {
+    "scope": "02-Activity",
+    "type": "Architecture physique",
+    "source": "02-Activity/01-architecture-physique.puml"
+  },
+  {
+    "scope": "03-Air-Quality",
+    "type": "Architecture physique",
+    "source": "03-Air-Quality/01-architecture-physique.puml"
+  },
+  {
+    "scope": "04-DataHub",
+    "type": "Architecture physique",
+    "source": "04-DataHub/01-architecture-physique.puml"
+  },
+  {
+    "scope": "05-Weather",
+    "type": "Architecture physique",
+    "source": "05-Weather/01-architecture-physique.puml"
+  },
+  {
+    "scope": "01-Forecast",
+    "type": "Architecture logique",
+    "source": "01-Forecast/02-architecture-logique.puml"
+  },
+  {
+    "scope": "02-Activity",
+    "type": "Architecture logique",
+    "source": "02-Activity/02-architecture-logique.puml"
+  },
+  {
+    "scope": "03-Air-Quality",
+    "type": "Architecture logique",
+    "source": "03-Air-Quality/02-architecture-logique.puml"
+  },
+  {
+    "scope": "05-Weather",
+    "type": "Architecture logique",
+    "source": "05-Weather/02-architecture-logique.puml"
+  },
+  {
+    "scope": "04-DataHub",
+    "type": "Architecture logique",
+    "source": "04-DataHub/02-architecture-logique.puml"
+  },
+  {
+    "scope": "01-Forecast",
+    "type": "Cas d’utilisation",
+    "source": "01-Forecast/03-cas-utilisation.puml"
+  },
+  {
+    "scope": "02-Activity",
+    "type": "Cas d’utilisation",
+    "source": "02-Activity/03-cas-utilisation.puml"
+  },
+  {
+    "scope": "03-Air-Quality",
+    "type": "Cas d’utilisation",
+    "source": "03-Air-Quality/03-cas-utilisation.puml"
+  },
+  {
+    "scope": "05-Weather",
+    "type": "Cas d’utilisation",
+    "source": "05-Weather/03-cas-utilisation.puml"
+  },
+  {
+    "scope": "04-DataHub",
+    "type": "Cas d’utilisation",
+    "source": "04-DataHub/03-cas-utilisation.puml"
+  },
+  {
+    "scope": "01-Forecast",
+    "type": "Classes d’analyse",
+    "source": "01-Forecast/04-classes-analyse.puml"
+  },
+  {
+    "scope": "02-Activity",
+    "type": "Classes d’analyse",
+    "source": "02-Activity/04-classes-analyse.puml"
+  },
+  {
+    "scope": "05-Weather",
+    "type": "Classes d’analyse",
+    "source": "05-Weather/04-classes-analyse.puml"
+  },
+  {
+    "scope": "03-Air-Quality",
+    "type": "Classes d’analyse",
+    "source": "03-Air-Quality/04-classes-analyse.puml"
+  },
+  {
+    "scope": "04-DataHub",
+    "type": "Classes d’analyse",
+    "source": "04-DataHub/04-classes-analyse.puml"
+  }
+]

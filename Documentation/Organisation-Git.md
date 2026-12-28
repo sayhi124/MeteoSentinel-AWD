@@ -1,19 +1,17 @@
-# Organisation Git et suivi
+# Organisation Git et intégration
 
-Branche d’intégration `main`, branches `feature/weather`, `feature/forecast`, `feature/alert`, `feature/air-quality`, `feature/user`, `feature/activity`, `feature/datahub`. Une PR par changement, revue par un autre étudiant, Maven verify obligatoire en CI.
+Le dépôt public [MétéoSentinel-AWD](https://github.com/sayhi124/MeteoSentinel-AWD) conserve la version intégrée sur `main`. Chaque membre récupère cette branche avant de créer sa branche de contribution. Les branches personnelles déjà présentes ne sont ni supprimées ni réécrites par la publication finale.
 
-Chaque microservice dispose d’une branche de développement et de tickets dédiés. Les changements sont intégrés par pull request, avec revue et vérification des contrats.
+Pour une évolution, créer une branche, modifier le périmètre concerné, exécuter les vérifications puis proposer une pull request. Les contrats HTTP et RabbitMQ partagés sont décrits dans [Interactions.md](Interactions.md). La bibliothèque `Backend/service-integration` porte les mécanismes communs ; elle n’est pas un microservice déployé.
 
-Outil de gestion retenu : **GitHub Issues + jalons + labels par service**. Un ticket contient responsable attendu, critères de recette et statut via labels `todo`, `in-progress`, `review`, `done`. Un tableau Kanban local est fourni dans TASKS.md.
+GitHub Issues sert au suivi des tâches et des anomalies. [TASKS.md](../TASKS.md) présente les livrables de la version intégrée, sans prétendre refléter l’état courant des tickets distants. La CI du dépôt exécute Maven, le build React et une recette Docker ; son résultat doit être consulté pour chaque commit.
 
-## Planning
+## Livrables de la version finale
 
-S4 : revue des frontières, modèles, APIs, nombre de services, bases et soutenance de conception. Après validation : S5 squelettes/bases et ingestion ; S6 OpenFeign et contrats ; S7 RabbitMQ et reprise ; S8 sécurité et consentement ; S9 Docker et recette ; S10 soutenance finale. Planning proposé, à adapter au calendrier enseignant.
+Six services métier avec leurs bases, échanges synchrones et asynchrones, infrastructure de découverte et de sécurité, frontend et collecte réelle pour les 24 gouvernorats. Les [diagrammes finaux](Diagrams/Validation-Architecture/README.md) correspondent à cette implémentation. Les présentations et plans S4 conservés dans le dépôt sont historiques.
 
-## Risques
+## Points de vigilance
 
-Sept moteurs augmentent l’exploitation : images et configurations figées, un profil de développement par service et intégration progressive. Modèle vectoriel non évalué : jeu de requêtes de pertinence relu par l’équipe avant l’intégration. API externe : cache daté et limites de débit. Données manquantes : réponse explicite. Authentification : JWT validé côté Gateway et service. Intégration tardive : stabiliser les contrats et effectuer des revues régulières.
+L’environnement local possède plusieurs moteurs de bases et demande de la mémoire. La collecte dépend des fournisseurs externes et de leurs limites ; les données sont datées et les absences restent visibles. Les événements sont livrés au moins une fois : les consommateurs doivent conserver leurs mécanismes d’idempotence. Les résultats de recommandation ne garantissent pas la sécurité d’une sortie.
 
-## État vérifié du dépôt
-
-Dépôt public : https://github.com/sayhi124/MeteoSentinel-AWD . Sept tickets sont ouverts, un par service, avec labels et jalon Validation 1. La CI Maven et React a réussi sur GitHub.
+Les mots de passe, jetons, comptes de test locaux et volumes restent hors Git. Les valeurs de `.env.example` sont vides et doivent être renseignées sur chaque poste.

@@ -4,3 +4,13 @@ Frontend/node_modules
 .run
 .env
 .tools
+
+!Backend/*/target
+Backend/*/target/*
+!Backend/*/target/*-SNAPSHOT.jar
+!.tools
+.tools/*
+!.tools/embedding-wheels
+!.tools/embedding-wheels/**
+!.tools/embedding-model
+!.tools/embedding-model/**

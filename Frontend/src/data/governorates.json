@@ -1,0 +1,194 @@
+[
+  {
+    "code": "ARIANA",
+    "name": "Ariana",
+    "capital": "Ariana",
+    "latitude": 36.86012,
+    "longitude": 10.19337,
+    "geonamesId": 2473247
+  },
+  {
+    "code": "BEN_AROUS",
+    "name": "Ben Arous",
+    "capital": "Ben Arous",
+    "latitude": 36.75452,
+    "longitude": 10.22167,
+    "geonamesId": 2472479
+  },
+  {
+    "code": "BIZERTE",
+    "name": "Bizerte",
+    "capital": "Bizerte",
+    "latitude": 37.27442,
+    "longitude": 9.87391,
+    "geonamesId": 2472706
+  },
+  {
+    "code": "BEJA",
+    "name": "Béja",
+    "capital": "Béja",
+    "latitude": 36.72564,
+    "longitude": 9.18169,
+    "geonamesId": 2472774
+  },
+  {
+    "code": "GABES",
+    "name": "Gabès",
+    "capital": "Gabès",
+    "latitude": 33.88146,
+    "longitude": 10.0982,
+    "geonamesId": 2468369
+  },
+  {
+    "code": "GAFSA",
+    "name": "Gafsa",
+    "capital": "Gafsa",
+    "latitude": 34.425,
+    "longitude": 8.78417,
+    "geonamesId": 2468353
+  },
+  {
+    "code": "JENDOUBA",
+    "name": "Jendouba",
+    "capital": "Jendouba",
+    "latitude": 36.50114,
+    "longitude": 8.78024,
+    "geonamesId": 2470088
+  },
+  {
+    "code": "KAIROUAN",
+    "name": "Kairouan",
+    "capital": "Kairouan",
+    "latitude": 35.6781,
+    "longitude": 10.09633,
+    "geonamesId": 2473449
+  },
+  {
+    "code": "KASSERINE",
+    "name": "Kasserine",
+    "capital": "Kasserine",
+    "latitude": 35.16758,
+    "longitude": 8.83651,
+    "geonamesId": 2473457
+  },
+  {
+    "code": "KEBILI",
+    "name": "Kébili",
+    "capital": "Kébili",
+    "latitude": 33.70439,
+    "longitude": 8.96903,
+    "geonamesId": 2468018
+  },
+  {
+    "code": "MANOUBA",
+    "name": "La Manouba",
+    "capital": "Manouba",
+    "latitude": 36.81006,
+    "longitude": 10.09557,
+    "geonamesId": 2469274
+  },
+  {
+    "code": "KEF",
+    "name": "Le Kef",
+    "capital": "Le Kef",
+    "latitude": 36.17424,
+    "longitude": 8.70486,
+    "geonamesId": 2473634
+  },
+  {
+    "code": "MAHDIA",
+    "name": "Mahdia",
+    "capital": "Mahdia",
+    "latitude": 35.50472,
+    "longitude": 11.06222,
+    "geonamesId": 2473572
+  },
+  {
+    "code": "MONASTIR",
+    "name": "Monastir",
+    "capital": "Monastir",
+    "latitude": 35.77799,
+    "longitude": 10.82617,
+    "geonamesId": 2473493
+  },
+  {
+    "code": "MEDENINE",
+    "name": "Médenine",
+    "capital": "Médenine",
+    "latitude": 33.35495,
+    "longitude": 10.50548,
+    "geonamesId": 2469473
+  },
+  {
+    "code": "NABEUL",
+    "name": "Nabeul",
+    "capital": "Nabeul",
+    "latitude": 36.45606,
+    "longitude": 10.73763,
+    "geonamesId": 2468579
+  },
+  {
+    "code": "SFAX",
+    "name": "Sfax",
+    "capital": "Sfax",
+    "latitude": 34.74056,
+    "longitude": 10.76028,
+    "geonamesId": 2467454
+  },
+  {
+    "code": "SIDI_BOUZID",
+    "name": "Sidi Bouzid",
+    "capital": "Sidi Bouzid",
+    "latitude": 35.03823,
+    "longitude": 9.48494,
+    "geonamesId": 2465840
+  },
+  {
+    "code": "SILIANA",
+    "name": "Siliana",
+    "capital": "Siliana",
+    "latitude": 36.08497,
+    "longitude": 9.37082,
+    "geonamesId": 2465030
+  },
+  {
+    "code": "SOUSSE",
+    "name": "Sousse",
+    "capital": "Sousse",
+    "latitude": 35.82539,
+    "longitude": 10.63699,
+    "geonamesId": 2464915
+  },
+  {
+    "code": "TATAOUINE",
+    "name": "Tataouine",
+    "capital": "Tataouine",
+    "latitude": 32.92967,
+    "longitude": 10.45177,
+    "geonamesId": 2464701
+  },
+  {
+    "code": "TOZEUR",
+    "name": "Tozeur",
+    "capital": "Tozeur",
+    "latitude": 33.91968,
+    "longitude": 8.13352,
+    "geonamesId": 2464648
+  },
+  {
+    "code": "TUNIS",
+    "name": "Tunis",
+    "capital": "Tunis",
+    "latitude": 36.81897,
+    "longitude": 10.16579,
+    "geonamesId": 2464470
+  },
+  {
+    "code": "ZAGHOUAN",
+    "name": "Zaghouan",
+    "capital": "Zaghouan",
+    "latitude": 36.40291,
+    "longitude": 10.14292,
+    "geonamesId": 2464041
+  }
+]

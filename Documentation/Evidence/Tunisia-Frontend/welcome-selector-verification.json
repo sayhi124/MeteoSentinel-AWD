@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "checkedAt": "2026-12-28T16:31:37.641Z",
+  "selectorHiddenBeforeLogin": true,
+  "sidebarHiddenBeforeLogin": true,
+  "selectorAvailableAfterLogin": true,
+  "governoratesAfterLogin": 24
+}

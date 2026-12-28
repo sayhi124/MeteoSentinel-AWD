@@ -9,8 +9,8 @@ Extension de la version partagée, intégrée à `main` après validation de pub
 | Entrée unique et découverte | Gateway `8180`, registre Eureka `8762`, destinations `lb://...` |
 | Algorithme par défaut | Round Robin ; journalisation de la classe utilisée et des destinations réellement choisies |
 | Stratégie spécifique | Profil `random` : Random pour Forecast uniquement ; autres services en Round Robin |
-| OpenAPI par microservice | `/v3/api-docs` et `/swagger-ui/index.html` sur chacun des sept services |
-| Portail unifié | `http://127.0.0.1:8180/swagger-ui/index.html`, sélecteur des sept services |
+| OpenAPI par microservice | `/v3/api-docs` et `/swagger-ui/index.html` sur chacun des six services |
+| Portail unifié | `http://127.0.0.1:8180/swagger-ui/index.html`, sélecteur des six services |
 | Tests Postman | Collection exportée, exécutée réellement avec Newman sur la pile locale |
 | Bonus Circuit Breaker | Resilience4j sur les lectures Forecast, fallback HTTP 503, ouverture et récupération testées |
 
@@ -20,7 +20,6 @@ Extension de la version partagée, intégrée à `main` après validation de pub
 |---|---|---|
 | Weather | `/openapi/weather` | `/api/weather/design` |
 | Forecast | `/openapi/forecast` | `/api/forecasts/TUNIS/runs` |
-| Alert | `/openapi/alert` | `/api/alerts/design` |
 | Air Quality | `/openapi/air-quality` | `/api/air-quality/design` |
 | User | `/openapi/user` | `/api/users/design` |
 | Activity | `/openapi/activity` | `/api/activities` |
@@ -55,7 +54,7 @@ python scripts/setup-integration-databases.py
 python scripts/verify-team-integration.py
 ```
 
-Le script démarre les sept services et deux instances Forecast, de vraies bases MongoDB/Qdrant, Eureka et Gateway. Il vérifie les CRUD, les sept contrats OpenAPI, le portail, les sélections Round Robin/Random, les redémarrages et les suppressions. Il exécute ensuite la collection Postman, capture le portail dans Chrome et arrête réellement les deux JVM Forecast pour observer le fallback, OPEN puis la récupération après redémarrage. Les données et processus du test sont isolés ; les applications déjà présentes sur les ports requis ne sont pas arrêtées.
+Le script démarre les six services et deux instances Forecast, de vraies bases MongoDB/Qdrant, Eureka et Gateway. Il vérifie les CRUD, les six contrats OpenAPI, le portail, les sélections Round Robin/Random, les redémarrages et les suppressions. Il exécute ensuite la collection Postman, capture le portail dans Chrome et arrête réellement les deux JVM Forecast pour observer le fallback, OPEN puis la récupération après redémarrage. Les données et processus du test sont isolés ; les applications déjà présentes sur les ports requis ne sont pas arrêtées.
 
 La collection `Documentation/Integration/Team-Integration.postman_collection.json` contient des requêtes exécutables par Postman ou Newman. Les opérations sont ordonnées et suppriment leurs propres enregistrements de test. Pour une exécution indépendante, maintenir la pile locale en fonctionnement, puis lancer :
 

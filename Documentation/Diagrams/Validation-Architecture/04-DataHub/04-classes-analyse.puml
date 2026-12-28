@@ -1,0 +1,91 @@
+@startuml
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #356B68
+skinparam ArrowFontSize 14
+skinparam ArrowThickness 1.5
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam nodesep 40
+skinparam ranksep 55
+skinparam padding 10
+skinparam titleFontSize 26
+skinparam titleFontColor #123B3C
+skinparam footerFontColor #587574
+skinparam footerFontSize 12
+skinparam rectangleBackgroundColor #EDF5F1
+skinparam rectangleBorderColor #356B68
+skinparam componentBackgroundColor #EDF5F1
+skinparam componentBorderColor #356B68
+skinparam nodeBackgroundColor #F5F8FA
+skinparam nodeBorderColor #356B68
+skinparam databaseBackgroundColor #E2F0E7
+skinparam databaseBorderColor #236851
+skinparam packageBackgroundColor #FAFCFB
+skinparam packageBorderColor #8EAAA3
+skinparam classBackgroundColor #EDF5F1
+skinparam classBorderColor #356B68
+skinparam classHeaderBackgroundColor #D8EAE1
+skinparam usecaseBackgroundColor #EDF5F1
+skinparam usecaseBorderColor #356B68
+skinparam noteBackgroundColor #FFF7DD
+skinparam noteBorderColor #B7A571
+
+title DataHub · Qualité des données\nClasses d’analyse
+
+left to right direction
+hide methods
+class "ControleQualite" as Q <<quality_reports>> {
+ id : UUID
+ city : String
+ checkCode : String
+ result : CheckResult
+}
+enum CheckResult {
+ PASS
+ FAIL
+ UNKNOWN
+}
+class "EvenementArchive" as E <<domain_events>> {
+ eventId : UUID
+ eventType : String
+ schemaVersion : Integer
+ producer : String
+ occurredAt : Instant
+ correlationId : String [0..1]
+ cityCode : String [0..1]
+ dataVersion : String [0..1]
+ payload : Object
+}
+class "RecuArchivage" as R <<message RabbitMQ>> {
+ eventId : UUID
+ eventType : EventArchived
+ producer : datahub-service
+ correlationId : String
+ payload.sourceEventId : UUID
+}
+class "ActiviteSource" as A <<contrat externe Activity>> {
+ id : UUID
+ name : String
+ description : String
+}
+Q --> CheckResult : result
+E "1" --> "0..*" R : émission / réémission idempotente
+E ..> A : payload ActivityPublished éventuel
+note bottom of E
+ClickHouse : domain_events(id, body), ReplacingMergeTree.
+Lecture FINAL : déduplication logique par eventId.
+Un reçu identique peut être réémis lors d’une redélivrance.
+end note
+note bottom of Q
+Résultat fourni par collecteur ou administrateur.
+Pas de timestamp métier dans le schéma actuel des contrôles.
+Les reçus ne constituent pas une table supplémentaire.
+end note
+footer MétéoSentinel | Architecture Web Distribuée
+@enduml

@@ -1,0 +1,75 @@
+@startuml
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #356B68
+skinparam ArrowFontSize 14
+skinparam ArrowThickness 1.5
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam nodesep 40
+skinparam ranksep 55
+skinparam padding 10
+skinparam titleFontSize 26
+skinparam titleFontColor #123B3C
+skinparam footerFontColor #587574
+skinparam footerFontSize 12
+skinparam rectangleBackgroundColor #EDF5F1
+skinparam rectangleBorderColor #356B68
+skinparam componentBackgroundColor #EDF5F1
+skinparam componentBorderColor #356B68
+skinparam nodeBackgroundColor #F5F8FA
+skinparam nodeBorderColor #356B68
+skinparam databaseBackgroundColor #E2F0E7
+skinparam databaseBorderColor #236851
+skinparam packageBackgroundColor #FAFCFB
+skinparam packageBorderColor #8EAAA3
+skinparam classBackgroundColor #EDF5F1
+skinparam classBorderColor #356B68
+skinparam classHeaderBackgroundColor #D8EAE1
+skinparam usecaseBackgroundColor #EDF5F1
+skinparam usecaseBorderColor #356B68
+skinparam noteBackgroundColor #FFF7DD
+skinparam noteBorderColor #B7A571
+
+title DataHub · Qualité des données\nArchitecture logique
+
+left to right direction
+component "Gateway\n/api/datahub" as gw
+package "DataHub · Spring Boot" {
+ component "QualityController\nCRUD contrôles / lecture archives" as api
+ component "ClickHouseStore\nrequêtes HTTP paramétrées" as store
+ component "EventArchive\nvalider → archiver → émettre reçu" as archive
+ component "ContextController / PeerClient" as peer
+}
+database "ClickHouse :8123\nquality_reports / domain_events" as db
+queue "RabbitMQ · meteo.events" as mq
+component "Weather / Forecast / AQ / User\nActivity (partage explicite)" as sources
+component Activity as activity
+component "Collecteur manuel / administrateur" as collector
+gw --> api : REST / JWT
+gw --> peer : GET /sources/activities/{id}
+api --> store
+store --> db : HTTP / lecture FINAL des archives
+sources --> mq : événements domaine / activité
+mq --> archive : datahub.domain.events\ndatahub.activity.events
+archive --> store : événement complet / eventId stable
+archive --> mq : EventArchived → receipt.{source}
+mq --> sources : reçu d’archivage
+peer --> activity : REST synchrone
+collector --> gw : rapport qualité explicite
+note bottom of archive
+Au moins une fois ; déduplication logique par eventId.
+Le handler termine après confirmation de publication du reçu.
+Les reçus sont des messages, pas une table métier supplémentaire.
+end note
+note bottom of api
+Résultats fournis par le collecteur ou l’administrateur.
+DataHub n’exécute pas de collecte Open-Meteo lui-même.
+end note
+footer MétéoSentinel | Architecture Web Distribuée
+@enduml

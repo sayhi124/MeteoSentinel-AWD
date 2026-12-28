@@ -1,0 +1,226 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-12-28T16:19:22.026821+00:00",
+  "regions": [
+    {
+      "governorate": "ARIANA",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "BEN_AROUS",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "BIZERTE",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "BEJA",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "GABES",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "GAFSA",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "JENDOUBA",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "KAIROUAN",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "KASSERINE",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "KEBILI",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "MANOUBA",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "KEF",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "MAHDIA",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "MONASTIR",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "MEDENINE",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "NABEUL",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "SFAX",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "SIDI_BOUZID",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "SILIANA",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "SOUSSE",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "TATAOUINE",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "TOZEUR",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "TUNIS",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    },
+    {
+      "governorate": "ZAGHOUAN",
+      "currentProviderRecordsVerified": true,
+      "forecastHours": 55
+    }
+  ],
+  "providerDataRestoredAfterCrudTests": true,
+  "deletionPreservesCurrentAsyncAirMeasurement": true,
+  "browserChecksPassed": 32,
+  "synchronousMethodsChecked": 9,
+  "eureka": {
+    "ACTIVITY-SERVICE": [
+      {
+        "instanceId": "activity-service:b5cfafe3c3fa:8216",
+        "status": "UP"
+      },
+      {
+        "instanceId": "activity-service:345ef8ac5f04:8216",
+        "status": "UP"
+      }
+    ],
+    "API-GATEWAY": [
+      {
+        "instanceId": "6e11eab7bef1:api-gateway:8180",
+        "status": "UP"
+      }
+    ],
+    "FORECAST-SERVICE": [
+      {
+        "instanceId": "forecast-service:d0c859b552d2:8212",
+        "status": "UP"
+      },
+      {
+        "instanceId": "forecast-service:33b8fb46cf5c:8212",
+        "status": "UP"
+      }
+    ],
+    "WEATHER-SERVICE": [
+      {
+        "instanceId": "weather-service:feb6db79e042:8211",
+        "status": "UP"
+      },
+      {
+        "instanceId": "weather-service:0c89c7e06a85:8211",
+        "status": "UP"
+      }
+    ],
+    "DATAHUB-SERVICE": [
+      {
+        "instanceId": "datahub-service:44e42a24ffa6:8217",
+        "status": "UP"
+      },
+      {
+        "instanceId": "datahub-service:7feebe74a8a5:8217",
+        "status": "UP"
+      }
+    ],
+    "USER-SERVICE": [
+      {
+        "instanceId": "user-service:f68b9db8f414:8215",
+        "status": "UP"
+      },
+      {
+        "instanceId": "user-service:7695c85c3529:8215",
+        "status": "UP"
+      }
+    ],
+    "AIR-QUALITY-SERVICE": [
+      {
+        "instanceId": "air-quality-service:1650e87ca894:8214",
+        "status": "UP"
+      },
+      {
+        "instanceId": "air-quality-service:ca8c83a6ab0e:8214",
+        "status": "UP"
+      }
+    ]
+  },
+  "containers": [
+    "meteosentinel-complete-api-gateway-1 Up 13 minutes (healthy)",
+    "meteosentinel-complete-activity-service-1 Up 18 minutes (healthy)",
+    "meteosentinel-complete-activity-service-2 Up 18 minutes (healthy)",
+    "meteosentinel-complete-weather-service-2 Up 18 minutes (healthy)",
+    "meteosentinel-complete-air-quality-service-2 Up 18 minutes (healthy)",
+    "meteosentinel-complete-weather-service-1 Up 18 minutes (healthy)",
+    "meteosentinel-complete-air-quality-service-1 Up 18 minutes (healthy)",
+    "meteosentinel-complete-forecast-service-2 Up 42 minutes (healthy)",
+    "meteosentinel-complete-forecast-service-1 Up 42 minutes (healthy)",
+    "meteosentinel-complete-activity-db-1 Up 6 minutes (healthy)",
+    "meteosentinel-complete-keycloak-1 Up 46 minutes (healthy)",
+    "meteosentinel-complete-datahub-service-2 Up 45 minutes (healthy)",
+    "meteosentinel-complete-user-service-1 Up 45 minutes (healthy)",
+    "meteosentinel-complete-datahub-service-1 Up 45 minutes (healthy)",
+    "meteosentinel-complete-user-service-2 Up 45 minutes (healthy)",
+    "meteosentinel-complete-forecast-db-1 Up 6 minutes (healthy)",
+    "meteosentinel-complete-datahub-db-1 Up 6 minutes (healthy)",
+    "meteosentinel-complete-keycloak-db-1 Up 6 minutes (healthy)",
+    "meteosentinel-complete-weather-db-1 Up 6 minutes (healthy)",
+    "meteosentinel-complete-rabbitmq-1 Up 46 minutes (healthy)",
+    "meteosentinel-complete-user-db-1 Up 6 minutes (healthy)",
+    "meteosentinel-complete-air-quality-db-1 Up 6 minutes (healthy)",
+    "meteosentinel-complete-embedding-worker-1 Up 46 minutes (healthy)",
+    "meteosentinel-complete-eureka-server-1 Up 46 minutes (healthy)",
+    "meteosentinel-complete-config-server-1 Up 46 minutes (healthy)"
+  ],
+  "temporaryRegistrationAccountRemoved": true
+}

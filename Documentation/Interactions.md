@@ -1,29 +1,47 @@
-# Communications et pannes
+# Échanges entre les services
 
-## REST / OpenFeign
+Toutes les routes ci-dessous sont des lectures HTTP. La passerelle et les clients Spring découvrent les instances dans Eureka. Le client relaie le jeton au service appelé et conserve les erreurs d’accès et d’absence de ressource. Un circuit breaker Resilience4j est associé à chaque destination. Les commandes CRUD ne sont pas rejouées automatiquement.
 
-Frontend → Gateway → Activity. Activity appelle Weather, Forecast, Air Quality et User via OpenFeign et découverte Eureka. Alert consulte ces mêmes contrats au besoin. Données : cityCode, plage temporelle, subject autorisé, contraintes, valeurs météo/AQI avec unités et provenance. Timeout connexion 2s, lecture 4s, aucun retry implicite sur commande non idempotente. Budgets agrégés et parallélisation à valider au développement. JWT transmis uniquement vers les services autorisés et identité /me contrôlée ; ce relais métier est prévu, non implémenté dans les stubs.
-
-Qdrant est consulté uniquement par Activity : embedding du texte utilisateur, filtre catalogue et recherche top-k ; les contraintes météo restent numériques. Le modèle d’embedding et sa dimension sont versionnés. DataHub n’appelle aucune base métier.
+| Appelant | Route de l’appelant | Fournisseur et ressource lue |
+|---|---|---|
+| Weather | `/api/weather/{city}/air-quality` | Air Quality, mesure courante |
+| Forecast | `/api/forecasts/{city}/observed` | Weather, observation courante |
+| Air Quality | `/api/air-quality/{city}/forecast` | Forecast, dernière prévision |
+| Air Quality | `/api/air-quality/{city}/quality-reports` | DataHub, rapports concernant la ville |
+| Activity | `/api/activities/{id}/forecast?city=TUNIS` | Forecast, prévisions horaires |
+| Activity | `/api/activities/{id}/preferences` | User, profil du sujet authentifié |
+| Activity | `/api/activities/{id}/weather-assessment?city=TUNIS` | Weather, conditions comparées aux seuils de l’activité |
+| User | `/api/users/me/activities/{id}` | Activity, fiche du catalogue |
+| DataHub | `/api/datahub/sources/activities/{id}` | Activity, fiche source |
 
 ## RabbitMQ
 
-Exchange durable topic `meteo.events`. Une file par consommateur : `alert.events`, `datahub.events`. Routage par type/version, schéma d’événement commun, publisher confirms. Outbox transactionnelle pour SQL ; mécanisme propre Mongo/Redis/Qdrant à concevoir et valider (transaction Mongo en replica set, stream Redis, tâche d’ingestion reprise). Ne pas prétendre à une transaction atomique générique entre des moteurs hétérogènes et RabbitMQ.
+L’exchange durable `meteo.events` distribue les messages. Weather, Air Quality et User enregistrent l’événement dans une outbox SQL dans la transaction du CRUD. Forecast conserve les événements immuables en attente dans le document MongoDB à la création, la modification et la suppression, puis retire chaque événement après confirmation du broker. Une suppression masque immédiatement une prévision, y compris si sa publication est encore en attente.
 
-Message : eventId, eventType, schemaVersion=1, producer, occurredAt UTC, aggregateId, correlationId, payload ; pas de mot de passe ni données personnelles inutiles. Les consommateurs acquittent après traitement durable, retry exponentiel borné (3), puis file de quarantaine. Rejeu manuel tracé. Aucun « exactly once » annoncé : livraison au moins une fois et effets idempotents.
+Activity conserve son opération explicite `POST /api/activities/{id}/publish`, avec l’en-tête `Idempotency-Key`. Le fichier d’outbox persiste sur le volume partagé des instances Activity.
 
-## Matrice
+| Producteur | Événement | Récepteur |
+|---|---|---|
+| Weather | `WeatherUpdated` | DataHub, Forecast (contexte météo), Activity (évaluation) |
+| Forecast | `ForecastUpdated`, `ForecastDeleted` | DataHub, Air Quality (contexte), Activity (évaluation) |
+| Air Quality | `AirQualityUpdated` | DataHub, Weather (contexte air), Activity (évaluation) |
+| User | `PreferencesChanged`, `ProfileDeleted` | DataHub |
+| Activity | `ActivityPublished` | DataHub, User (contexte reçu) |
+| DataHub | `EventArchived` | Service à l’origine de l’événement |
 
-|Producteur|Appelants REST|Événements|Consommateurs|
-|---|---|---|---|
-|Weather|Activity, Alert|WeatherUpdated|Alert, DataHub|
-|Forecast|Activity, Alert|ForecastUpdated|Alert, DataHub|
-|Air Quality|Activity, Alert|AirQualityUpdated|Alert, DataHub|
-|User|Activity, Alert|PreferencesChanged, ConsentWithdrawn|Alert, DataHub (payload minimisé)|
-|Activity|Frontend via Gateway|RecommendationComputed|DataHub|
-|Alert|Frontend via Gateway|AlertRaised, AlertAcknowledged|DataHub|
-|DataHub|Administrateur via Gateway|aucun obligatoire|—|
+DataHub enregistre le message dans ClickHouse, émet un accusé applicatif routé au producteur et acquitte la livraison RabbitMQ après confirmation de cette publication. Chaque service source journalise l’accusé. Un événement redélivré garde le même identifiant. La lecture `GET /api/datahub/events` utilise `FINAL` pour dédupliquer les événements archivés. Une redélivrance peut produire plusieurs lignes de journal pour un même accusé. Les messages qui épuisent les tentatives du consommateur rejoignent sa file de quarantaine.
 
-## Pannes
+## Données actuelles après une mutation historique
 
-503 si dépendance indispensable absente ; données périmées signalées avec date et source ; pas de score inventé. Gateway renvoie 503 s’il n’existe pas d’instance disponible. Config Server requis au démarrage ; instance déjà démarrée conserve sa configuration chargée. Eureka est un annuaire, pas le chemin des messages métier. Keycloak indisponible empêche une nouvelle connexion ; un JWT existant peut être validé localement avec des clés en cache dans sa période de validité. Pas de désactivation automatique de sécurité. Si DataHub est absent, les files conservent les événements jusqu’à la limite de rétention monitorée.
+Les événements Weather/Air Quality portent `payload.id` (ligne modifiée ou supprimée), `operation`, `currentAvailable` et, si une valeur courante subsiste, `measurement`. Ce dernier objet représente la lecture courante effective du gouvernorat : son identifiant peut différer de la ligne supprimée. La suppression d’un relevé récent permet donc aux consommateurs de retrouver le relevé précédent au lieu de conclure à tort que toutes les données ont disparu. Une mutation historique ne remplace pas non plus le contexte courant par une observation plus ancienne.
+
+Les événements Forecast sont conservés par version dans Activity. Un événement `ForecastDeleted` marque cette version supprimée ; la version restante la plus récente peut alors alimenter l’évaluation.
+
+## Recommandations
+
+- `GET /api/activities/search?q=...` : recherche sémantique avec de vrais embeddings multilingues.
+- `GET /api/activities/recommendations?city=TUNIS&q=...&maxAqi=50` : Activity consulte Forecast et Air Quality en HTTP pour les candidats du catalogue.
+- `GET /api/activities/{id}/recommendations?city=TUNIS&maxAqi=50` : même vérification pour une activité.
+- `GET /api/activities/{id}/cached-assessment?city=TUNIS` : contexte reçu par RabbitMQ ; valeur persistée dans Qdrant, seuil AQI 50. Une évaluation absente ou devenue ancienne peut être recalculée à la lecture à partir de ce contexte local, sans transformer cette lecture en nouvel appel aux services source.
+
+Deux instances Eureka ne signifient pas que deux instances doivent traiter simultanément chaque message. Les files créées par `addQueue` utilisent un consommateur actif et un second disponible en relève pour ordonner les projections ; la file historique Activity vers DataHub reste une file durable partagée.

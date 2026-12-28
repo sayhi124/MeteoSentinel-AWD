@@ -14,11 +14,11 @@ public class WeatherAssessmentServiceImpl implements WeatherAssessmentService {
  private final WeatherClient weather;
  public WeatherAssessmentServiceImpl(ActivityRepository repository,WeatherClient weather){this.repository=repository;this.weather=weather;}
  @Override public Map<String,Object> assess(UUID id,String city,String token){
-  if(!Set.of("TUNIS","SFAX","SOUSSE").contains(city))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Supported cities: TUNIS, SFAX, SOUSSE");
+  if(!Set.of("TUNIS","ARIANA","BEN_AROUS","MANOUBA","NABEUL","ZAGHOUAN","BIZERTE","BEJA","JENDOUBA","KEF","SILIANA","SOUSSE","MONASTIR","MAHDIA","SFAX","KAIROUAN","KASSERINE","SIDI_BOUZID","GABES","MEDENINE","TATAOUINE","GAFSA","TOZEUR","KEBILI").contains(city))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Choose one of the 24 Tunisian governorates");
   Activity activity=repository.get(id);WeatherReading w;
   try{w=weather.current(city,token);}catch(Exception e){throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,"Weather service unavailable; assessment not computed");}
   if(w==null||!city.equals(w.cityCode())||w.validAt()==null||w.fetchedAt()==null||w.validAt().isBefore(Instant.now().minus(Duration.ofHours(2)))||w.validAt().isAfter(Instant.now().plus(Duration.ofMinutes(15)))
-    ||w.fetchedAt().isBefore(Instant.now().minus(Duration.ofMinutes(10)))||w.fetchedAt().isAfter(Instant.now().plusSeconds(60))
+    ||w.fetchedAt().isBefore(Instant.now().minus(Duration.ofHours(2)))||w.fetchedAt().isAfter(Instant.now().plusSeconds(60))
     ||w.source()==null||w.source().isBlank()||w.temperatureC()==null||w.windKmh()==null||w.precipitationMm()==null
     ||!Double.isFinite(w.temperatureC())||!Double.isFinite(w.windKmh())||!Double.isFinite(w.precipitationMm())||w.windKmh()<0||w.precipitationMm()<0)
    throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,"Weather response missing, stale or invalid");

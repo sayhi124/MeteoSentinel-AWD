@@ -1,0 +1,54 @@
+{
+  "services": {
+    "weather-service": {
+      "build": {
+        "dockerfile": "Dockerfile.runtime"
+      }
+    },
+    "forecast-service": {
+      "build": {
+        "dockerfile": "Dockerfile.runtime"
+      }
+    },
+    "air-quality-service": {
+      "build": {
+        "dockerfile": "Dockerfile.runtime"
+      }
+    },
+    "user-service": {
+      "build": {
+        "dockerfile": "Dockerfile.runtime"
+      }
+    },
+    "activity-service": {
+      "build": {
+        "dockerfile": "Dockerfile.runtime"
+      }
+    },
+    "datahub-service": {
+      "build": {
+        "dockerfile": "Dockerfile.runtime"
+      }
+    },
+    "eureka-server": {
+      "build": {
+        "dockerfile": "Dockerfile.runtime"
+      }
+    },
+    "config-server": {
+      "build": {
+        "dockerfile": "Dockerfile.runtime"
+      }
+    },
+    "api-gateway": {
+      "build": {
+        "dockerfile": "Dockerfile.runtime"
+      }
+    },
+    "embedding-worker": {
+      "build": {
+        "dockerfile": "Infrastructure/embeddings/Dockerfile.local"
+      }
+    }
+  }
+}

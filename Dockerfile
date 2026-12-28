@@ -9,12 +9,13 @@ WORKDIR /src
 COPY pom.xml ./
 COPY Backend/ Backend/
 COPY --from=frontend /Backend/api-gateway/src/main/resources/static/ Backend/api-gateway/src/main/resources/static/
-ARG MODULE
-RUN mvn -B -ntp -pl Backend/${MODULE} -am package -DskipTests
-RUN cp Backend/${MODULE}/target/${MODULE}-1.0.0-SNAPSHOT.jar /app.jar
+RUN mvn -B -ntp package -DskipTests
 FROM eclipse-temurin:17-jre-alpine
 RUN addgroup -S app && adduser -S app -G app
 WORKDIR /app
-COPY --from=build /app.jar app.jar
+RUN mkdir -p /var/lib/activity/outbox && chown app:app /var/lib/activity/outbox
+ARG MODULE
+COPY --from=build /src/Backend/${MODULE}/target/${MODULE}-1.0.0-SNAPSHOT.jar app.jar
 USER app
-ENTRYPOINT ["java","-XX:MaxRAMPercentage=65","-jar","app.jar"]
+ENV JAVA_TOOL_OPTIONS="-Xms32m -Xmx160m -XX:MaxMetaspaceSize=144m -XX:ActiveProcessorCount=2"
+ENTRYPOINT ["java","-jar","app.jar"]

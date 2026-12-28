@@ -56,21 +56,21 @@ public class ForecastController {
     public ForecastRun current(@PathVariable String city) {
         String cityCode = validateCityCode(city);
         logger.debug("Consultation de la prevision courante pour {}", cityCode);
-        return repository.findFirstByCityCodeOrderByIssuedAtDescIdDesc(cityCode)
+        return repository.findFirstByCityCodeAndDeletedNotOrderByIssuedAtDescIdDesc(cityCode, true)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
     @GetMapping("/runs")
     @Operation(summary = "Consulter l'historique des previsions d'une ville")
     public List<ForecastRun> history(@PathVariable String city) {
-        return repository.findByCityCodeOrderByIssuedAtDescIdDesc(validateCityCode(city));
+        return repository.findByCityCodeAndDeletedNotOrderByIssuedAtDescIdDesc(validateCityCode(city), true);
     }
 
     @PostMapping("/runs")
     @Operation(summary = "Enregistrer une nouvelle version des previsions")
     public ResponseEntity<ForecastRun> create(@PathVariable String city, @Valid @RequestBody RunRequest request) {
         String cityCode = validateCityCode(city);
-        ForecastRun run = repository.insert(new ForecastRun(UUID.randomUUID(), cityCode, request.issuedAt(), request.hours()));
+        ForecastRun run = repository.insert(new ForecastRun(UUID.randomUUID(), cityCode, request.issuedAt(), request.hours(),request.source()));
         return ResponseEntity.created(URI.create("/api/forecasts/" + cityCode + "/runs/" + run.id())).body(run);
     }
 
@@ -79,14 +79,14 @@ public class ForecastController {
     public ForecastRun findRun(@PathVariable String city, @PathVariable UUID id) {
         String cityCode = validateCityCode(city);
         return repository.findById(id)
-                .filter(run -> cityCode.equals(run.cityCode()))
+                .filter(run -> cityCode.equals(run.cityCode()) && !Boolean.TRUE.equals(run.deleted()))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
     @PutMapping("/runs/{id}")
     @Operation(summary = "Corriger une version existante")
     public ForecastRun update(@PathVariable String city, @PathVariable UUID id, @Valid @RequestBody RunRequest request) {
-        Update changes = new Update().set("issuedAt", request.issuedAt()).set("hours", request.hours());
+        Update changes = new Update().set("issuedAt", request.issuedAt()).set("hours", request.hours()).set("source",request.source()).push("pendingEvents",ForecastRun.PendingEvent.of("ForecastUpdated",request.issuedAt(),request.hours()));
         ForecastRun run = mongoTemplate.findAndModify(runQuery(city, id), changes,
                 FindAndModifyOptions.options().returnNew(true), ForecastRun.class);
         if (run == null) {
@@ -99,7 +99,7 @@ public class ForecastController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Supprimer une version")
     public void delete(@PathVariable String city, @PathVariable UUID id) {
-        if (mongoTemplate.remove(runQuery(city, id), ForecastRun.class).getDeletedCount() == 0) {
+        if (mongoTemplate.updateFirst(runQuery(city, id), new Update().set("deleted", true).push("pendingEvents",ForecastRun.PendingEvent.of("ForecastDeleted",java.time.Instant.now(),java.util.List.of())), ForecastRun.class).getMatchedCount() == 0) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
     }
@@ -110,10 +110,11 @@ public class ForecastController {
     }
 
     private Query runQuery(String city, UUID id) {
-        return Query.query(Criteria.where("id").is(id).and("cityCode").is(validateCityCode(city)));
+        return Query.query(Criteria.where("id").is(id).and("cityCode").is(validateCityCode(city)).and("deleted").ne(true));
     }
 
-    public record RunRequest(@NotNull Instant issuedAt, @NotEmpty List<@NotNull @Valid ForecastHour> hours) {
+    public record RunRequest(@NotNull Instant issuedAt, @NotEmpty List<@NotNull @Valid ForecastHour> hours,
+                             @jakarta.validation.constraints.Size(max=150) String source) {
     }
 
     private String validateCityCode(String city) {

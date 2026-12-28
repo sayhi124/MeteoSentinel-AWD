@@ -1,0 +1,21 @@
+import React,{useEffect,useState} from 'react';
+import {ResultDetails} from './WeatherViews';
+const calls=[
+ ['weather-air','Météo','Qualité de l’air','Consulter la qualité de l’air','Lit le relevé courant de qualité de l’air pour le gouvernorat.',false,(city)=>`/api/weather/${city}/air-quality`],
+ ['forecast-weather','Prévisions','Météo','Consulter la météo courante','Demande les conditions météo actuelles au service Météo.',false,(city)=>`/api/forecasts/${city}/observed`],
+ ['air-forecast','Qualité de l’air','Prévisions','Consulter les prévisions','Lit la dernière version des prévisions du gouvernorat.',false,(city)=>`/api/air-quality/${city}/forecast`],
+ ['air-quality','Qualité de l’air','DataHub','Consulter les contrôles qualité','Consulte les contrôles enregistrés pour ce gouvernorat.',false,(city)=>`/api/air-quality/${city}/quality-reports`],
+ ['activity-weather','Activités','Météo','Vérifier la météo pour une activité','Compare la météo actuelle aux limites de l’activité. Ne vérifie pas les créneaux futurs.',true,(city,id)=>`/api/activities/${id}/weather-assessment?city=${city}`],
+ ['activity-forecast','Activités','Prévisions','Consulter les prévisions d’une activité','Demande les prévisions depuis le service Activités.',true,(city,id)=>`/api/activities/${id}/forecast?city=${city}`],
+ ['activity-user','Activités','Mon profil','Consulter mes préférences','Lit vos préférences personnelles. Créez d’abord votre profil si nécessaire.',true,(_city,id)=>`/api/activities/${id}/preferences`],
+ ['user-activity','Mon profil','Activités','Consulter une activité depuis mon profil','Le service Utilisateur demande la fiche au catalogue.',true,(_city,id)=>`/api/users/me/activities/${id}`],
+ ['datahub-activity','DataHub','Activités','Vérifier la fiche source d’une activité','DataHub consulte la fiche originale dans le catalogue.',true,(_city,id)=>`/api/datahub/sources/activities/${id}`]
+];
+export default function ServiceCalls({api,city}){
+ const[choice,setChoice]=useState(calls[0][0]),[activities,setActivities]=useState([]),[activityId,setActivityId]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[result,setResult]=useState(null);
+ const selected=calls.find(c=>c[0]===choice);
+ useEffect(()=>{let active=true;api('/api/activities?limit=100').then(data=>{if(active){setActivities(data.items);setActivityId(data.items[0]?.id||'');}}).catch(e=>active&&setError(e.message));return()=>{active=false;};},[]);
+ useEffect(()=>{setResult(null);setError('');},[choice,city]);
+ async function run(){setBusy(true);setError('');setResult(null);try{setResult(await api(selected[6](city,activityId)));}catch(e){setError(e.message);}finally{setBusy(false);}}
+ return <><section className="panel"><p className="eyebrow">UNE DEMANDE, UNE RÉPONSE</p><h2>Consulter une information entre services</h2><p>Un service demande une information à un autre et attend sa réponse. Cette lecture ne modifie pas les données.</p><div className="form-grid"><label>Information à consulter<select aria-label="Information à consulter" value={choice} onChange={e=>setChoice(e.target.value)}>{calls.map(([id,from,to,name])=><option value={id} key={id}>{from} → {to} : {name}</option>)}</select></label>{selected[5]&&<label>Activité<select aria-label="Activité" value={activityId} onChange={e=>setActivityId(e.target.value)}><option value="">Choisissez une activité</option>{activities.map(a=><option key={a.id} value={a.id}>{a.details.name}</option>)}</select></label>}</div><div className="connection-flow"><span>{selected[1]}</span><b>→</b><span>{selected[2]}</span></div><p>{selected[4]}</p><button className="primary" disabled={busy||(selected[5]&&!activityId)} onClick={run}>{busy?'Demande en cours…':selected[3]}</button>{selected[5]&&!activities.length&&<p className="notice">Ajoutez d’abord une activité dans le catalogue.</p>}<details className="technical"><summary>Voir la requête technique</summary><code>GET {selected[6](city,activityId||'{id}')}</code><p>Eureka découvre les instances ; votre token est transmis au service appelé.</p></details>{error&&<p className="notice error" role="alert">{error}</p>}</section>{result!==null&&<section className="panel" aria-label="Réponse du service"><ResultDetails value={result}/></section>}</>;
+}

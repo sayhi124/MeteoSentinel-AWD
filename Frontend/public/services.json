@@ -18,15 +18,6 @@
     "path": "forecasts"
   },
   {
-    "id": "alert-service",
-    "name": "Alert",
-    "owner": "Mohamed Hedi Bejaoui",
-    "database": "alert_db",
-    "engine": "Redis",
-    "purpose": "Classifier les situations et gérer le cycle de vie des alertes.",
-    "path": "alerts"
-  },
-  {
     "id": "air-quality-service",
     "name": "Air Quality",
     "owner": "Kaouther Nalouti",

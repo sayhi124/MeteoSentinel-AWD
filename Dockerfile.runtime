@@ -1,0 +1,10 @@
+# Local verification path: build Java packages with Maven first.
+FROM eclipse-temurin:17-jre-alpine
+RUN addgroup -S app && adduser -S app -G app
+WORKDIR /app
+RUN mkdir -p /var/lib/activity/outbox && chown app:app /var/lib/activity/outbox
+ARG MODULE
+COPY Backend/${MODULE}/target/${MODULE}-1.0.0-SNAPSHOT.jar app.jar
+USER app
+ENV JAVA_TOOL_OPTIONS="-Xms32m -Xmx160m -XX:MaxMetaspaceSize=144m -XX:ActiveProcessorCount=2"
+ENTRYPOINT ["java","-jar","app.jar"]

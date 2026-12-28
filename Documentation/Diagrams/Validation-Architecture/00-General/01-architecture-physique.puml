@@ -1,0 +1,105 @@
+@startuml
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #356B68
+skinparam ArrowFontSize 14
+skinparam ArrowThickness 1.5
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam nodesep 40
+skinparam ranksep 55
+skinparam padding 10
+skinparam titleFontSize 26
+skinparam titleFontColor #123B3C
+skinparam footerFontColor #587574
+skinparam footerFontSize 12
+skinparam rectangleBackgroundColor #EDF5F1
+skinparam rectangleBorderColor #356B68
+skinparam componentBackgroundColor #EDF5F1
+skinparam componentBorderColor #356B68
+skinparam nodeBackgroundColor #F5F8FA
+skinparam nodeBorderColor #356B68
+skinparam databaseBackgroundColor #E2F0E7
+skinparam databaseBorderColor #236851
+skinparam packageBackgroundColor #FAFCFB
+skinparam packageBorderColor #8EAAA3
+skinparam classBackgroundColor #EDF5F1
+skinparam classBorderColor #356B68
+skinparam classHeaderBackgroundColor #D8EAE1
+skinparam usecaseBackgroundColor #EDF5F1
+skinparam usecaseBorderColor #356B68
+skinparam noteBackgroundColor #FFF7DD
+skinparam noteBorderColor #B7A571
+
+title MétéoSentinel · Vue générale\nArchitecture physique
+
+top to bottom direction
+node "Poste Windows" {
+ artifact "Navigateur / React" as browser
+ artifact "Collecteur Python manuel\n24 capitales de gouvernorats" as importer
+ node "WSL2 · Ubuntu 24.04 / Docker Engine\nRéseau privé Compose · 25 conteneurs" {
+  node "Entrée et identité · 3 conteneurs" {
+   component "Gateway :8180\n+ fichiers statiques React" as gw
+   component "Keycloak :8080" as kc
+   database "PostgreSQL Keycloak" as kcdb
+  }
+  node "Services métier · 12 conteneurs" as business {
+   component "Weather ×2\n:8211" as w
+   component "Forecast ×2\n:8212" as f
+   component "Air Quality ×2\n:8214" as aq
+   component "User ×2\n:8215" as u
+   component "Activity ×2\n:8216" as a
+   component "DataHub ×2\n:8217" as d
+  }
+  node "Persistance métier · 6 conteneurs" as stores {
+   database "PostgreSQL\nweather_db" as pg
+   database "MongoDB\nforecast_db" as mongo
+   database "MySQL\nair_quality_db" as mysql
+   database "MariaDB\nuser_db" as maria
+   database "Qdrant\nActivity" as q
+   database "ClickHouse\ndatahub_db" as ch
+  }
+  node "Infrastructure partagée · 4 conteneurs" as infra {
+   component "Eureka :8762" as eu
+   component "Config Server :8889" as cfg
+   queue "RabbitMQ\nAMQP :5672" as rabbit
+   component "Embedding Worker\nFastAPI / ONNX :8090" as emb
+  }
+ }
+}
+cloud "Open-Meteo\nWeather + Air Quality / CAMS" as provider
+browser --> gw : localhost:8180
+browser --> kc : OIDC / PKCE\nlocalhost:8088
+importer --> provider : HTTPS · collecte
+importer --> gw : REST + JWT
+importer --> kc : client credentials
+kc --> kcdb : :5432
+gw --> business : lb:// · HTTP interne
+gw ..> eu : découverte
+business ..> eu : inscription / heartbeat
+business ..> cfg : configuration
+business <--> rabbit : événements / reçus
+business ..> kc : clés JWKS\nvalidation JWT locale
+w --> pg : :5432
+f --> mongo : :27017
+aq --> mysql : :3306
+u --> maria : :3306
+a --> q : HTTP :6333
+d --> ch : HTTP :8123
+a --> emb : HTTP /embed
+note bottom of stores
+Volumes persistants ; chaque base appartient à un seul service.
+Les deux répliques d’un service partagent sa base.
+Outbox Activity et RabbitMQ : volumes persistants.
+end note
+note bottom of infra
+Ports hôte : 8180, 8762, 8088, 15672 (boucle locale).
+Un hôte Docker ; aucune réplication des bases.
+end note
+footer MétéoSentinel | Architecture Web Distribuée
+@enduml

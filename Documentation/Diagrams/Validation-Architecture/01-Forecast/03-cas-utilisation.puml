@@ -1,0 +1,77 @@
+@startuml
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #356B68
+skinparam ArrowFontSize 14
+skinparam ArrowThickness 1.5
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam nodesep 40
+skinparam ranksep 55
+skinparam padding 10
+skinparam titleFontSize 26
+skinparam titleFontColor #123B3C
+skinparam footerFontColor #587574
+skinparam footerFontSize 12
+skinparam rectangleBackgroundColor #EDF5F1
+skinparam rectangleBorderColor #356B68
+skinparam componentBackgroundColor #EDF5F1
+skinparam componentBorderColor #356B68
+skinparam nodeBackgroundColor #F5F8FA
+skinparam nodeBorderColor #356B68
+skinparam databaseBackgroundColor #E2F0E7
+skinparam databaseBorderColor #236851
+skinparam packageBackgroundColor #FAFCFB
+skinparam packageBorderColor #8EAAA3
+skinparam classBackgroundColor #EDF5F1
+skinparam classBorderColor #356B68
+skinparam classHeaderBackgroundColor #D8EAE1
+skinparam usecaseBackgroundColor #EDF5F1
+skinparam usecaseBorderColor #356B68
+skinparam noteBackgroundColor #FFF7DD
+skinparam noteBorderColor #B7A571
+
+title Forecast · Prévisions\nCas d’utilisation
+
+left to right direction
+
+actor "Lecteur API / utilisateur" as u
+actor Administrateur as a
+actor "Collecteur manuel" as t
+actor Weather as w
+actor "Activity / Air Quality / DataHub" as peers
+
+rectangle "Forecast" {
+usecase "Consulter la version courante" as c0
+usecase "Lister les versions et leurs heures" as c1
+usecase "Créer une version" as c2
+usecase "Modifier une version" as c3
+usecase "Supprimer une version" as c4
+usecase "Consulter la météo observée associée" as c5
+usecase "Recevoir le contexte météo" as c6
+usecase "Diffuser une évolution de prévision" as c7
+}
+
+u --> c0
+u --> c1
+u --> c5
+a --> c2
+a --> c3
+a --> c4
+t --> c2
+w -- c5
+w --> c6
+peers -- c7
+
+note bottom of c7
+Mutation → événement en attente dans MongoDB.
+Le relais publie ensuite ForecastUpdated / ForecastDeleted.
+Écritures protégées par le rôle administrateur.
+end note
+footer MétéoSentinel | Architecture Web Distribuée
+@enduml

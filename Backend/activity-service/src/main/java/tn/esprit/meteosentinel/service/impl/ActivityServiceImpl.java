@@ -8,8 +8,8 @@ import tn.esprit.meteosentinel.repository.ActivityRepository;
 import tn.esprit.meteosentinel.service.ActivityService;
 @Service
 public class ActivityServiceImpl implements ActivityService {
- private final ActivityRepository repository;
- public ActivityServiceImpl(ActivityRepository repository){this.repository=repository;}
+ private final ActivityRepository repository;private final tn.esprit.meteosentinel.service.RecommendationService recommendations;
+ public ActivityServiceImpl(ActivityRepository repository,tn.esprit.meteosentinel.service.RecommendationService recommendations){this.repository=repository;this.recommendations=recommendations;}
  @Override public Activity create(ActivityInput input){return repository.create(input);}
  @Override public Activity get(UUID id){return repository.get(id);}
  @Override public Map<String,Object> list(int limit,UUID offset){return repository.list(limit,offset);}

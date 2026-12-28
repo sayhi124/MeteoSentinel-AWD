@@ -42,6 +42,14 @@ class ActivityBusinessTest {
   when(weather.current("TUNIS",null)).thenThrow(new RuntimeException("offline"));
   assertEquals(503,assertThrows(ResponseStatusException.class,()->controller.assess(a.id(),"TUNIS",null)).getStatusCode().value());
  }
+ @Test void supportsSouthernGovernorateWithModelDataAndRejectsStaleCollection(){
+  var repo=mock(ActivityRepository.class);var weather=mock(WeatherClient.class);var a=activity();when(repo.get(a.id())).thenReturn(a);
+  var service=new WeatherAssessmentServiceImpl(repo,weather);
+  when(weather.current("TATAOUINE",null)).thenReturn(new WeatherReading("TATAOUINE",20.0,10.0,0.0,Instant.now().minusSeconds(1200),Instant.now().minusSeconds(1200),"Open-Meteo","MODEL"));
+  assertEquals(true,service.assess(a.id(),"TATAOUINE",null).get("weatherCriteriaMet"));
+  when(weather.current("TATAOUINE",null)).thenReturn(new WeatherReading("TATAOUINE",20.0,10.0,0.0,Instant.now(),Instant.now().minusSeconds(10800),"Open-Meteo","MODEL"));
+  assertEquals(503,assertThrows(ResponseStatusException.class,()->service.assess(a.id(),"TATAOUINE",null)).getStatusCode().value());
+ }
  @Test void outboxSurvivesRestartDeduplicatesAndRetainsFailedDelivery(){
   var a=activity();var outbox=new FileOutbox(mapper(),directory.toString());var first=outbox.enqueue(a,"request-1");
   var restarted=new FileOutbox(mapper(),directory.toString());assertEquals(first.eventId(),restarted.enqueue(a,"request-1").eventId());

@@ -1,0 +1,353 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "Public page has no sidebar; signup and login available; 24 governorate dropdown",
+      "passed": true
+    },
+    {
+      "name": "All 24 governorates display stored provider weather, air quality and hourly forecasts",
+      "passed": true,
+      "evidence": [
+        {
+          "governorate": "ARIANA",
+          "metrics": [
+            "14,8 °C",
+            "12,9 km/h",
+            "0 mm",
+            "30 AQI"
+          ]
+        },
+        {
+          "governorate": "BEN_AROUS",
+          "metrics": [
+            "15,2 °C",
+            "13 km/h",
+            "0 mm",
+            "31 AQI"
+          ]
+        },
+        {
+          "governorate": "BIZERTE",
+          "metrics": [
+            "14,6 °C",
+            "16,4 km/h",
+            "0 mm",
+            "28 AQI"
+          ]
+        },
+        {
+          "governorate": "BEJA",
+          "metrics": [
+            "12,5 °C",
+            "15,3 km/h",
+            "0 mm",
+            "25 AQI"
+          ]
+        },
+        {
+          "governorate": "GABES",
+          "metrics": [
+            "15,8 °C",
+            "12,2 km/h",
+            "0 mm",
+            "22 AQI"
+          ]
+        },
+        {
+          "governorate": "GAFSA",
+          "metrics": [
+            "16,2 °C",
+            "14,9 km/h",
+            "0 mm",
+            "28 AQI"
+          ]
+        },
+        {
+          "governorate": "JENDOUBA",
+          "metrics": [
+            "13,6 °C",
+            "12,5 km/h",
+            "0 mm",
+            "25 AQI"
+          ]
+        },
+        {
+          "governorate": "KAIROUAN",
+          "metrics": [
+            "16,3 °C",
+            "16,9 km/h",
+            "0 mm",
+            "24 AQI"
+          ]
+        },
+        {
+          "governorate": "KASSERINE",
+          "metrics": [
+            "11,7 °C",
+            "16,6 km/h",
+            "0 mm",
+            "27 AQI"
+          ]
+        },
+        {
+          "governorate": "KEBILI",
+          "metrics": [
+            "15,4 °C",
+            "9 km/h",
+            "0 mm",
+            "27 AQI"
+          ]
+        },
+        {
+          "governorate": "MANOUBA",
+          "metrics": [
+            "14,7 °C",
+            "13,5 km/h",
+            "0 mm",
+            "26 AQI"
+          ]
+        },
+        {
+          "governorate": "KEF",
+          "metrics": [
+            "10,5 °C",
+            "17,2 km/h",
+            "0 mm",
+            "27 AQI"
+          ]
+        },
+        {
+          "governorate": "MAHDIA",
+          "metrics": [
+            "16,5 °C",
+            "19,2 km/h",
+            "0 mm",
+            "25 AQI"
+          ]
+        },
+        {
+          "governorate": "MONASTIR",
+          "metrics": [
+            "16,5 °C",
+            "18,5 km/h",
+            "0 mm",
+            "26 AQI"
+          ]
+        },
+        {
+          "governorate": "MEDENINE",
+          "metrics": [
+            "16,2 °C",
+            "8,8 km/h",
+            "0 mm",
+            "23 AQI"
+          ]
+        },
+        {
+          "governorate": "NABEUL",
+          "metrics": [
+            "14,6 °C",
+            "19,7 km/h",
+            "0 mm",
+            "27 AQI"
+          ]
+        },
+        {
+          "governorate": "SFAX",
+          "metrics": [
+            "18,2 °C",
+            "10,1 km/h",
+            "0 mm",
+            "27 AQI"
+          ]
+        },
+        {
+          "governorate": "SIDI_BOUZID",
+          "metrics": [
+            "15,1 °C",
+            "17,3 km/h",
+            "0 mm",
+            "27 AQI"
+          ]
+        },
+        {
+          "governorate": "SILIANA",
+          "metrics": [
+            "11,8 °C",
+            "19,6 km/h",
+            "0 mm",
+            "25 AQI"
+          ]
+        },
+        {
+          "governorate": "SOUSSE",
+          "metrics": [
+            "16,7 °C",
+            "12,9 km/h",
+            "0 mm",
+            "25 AQI"
+          ]
+        },
+        {
+          "governorate": "TATAOUINE",
+          "metrics": [
+            "14,7 °C",
+            "12,6 km/h",
+            "0 mm",
+            "26 AQI"
+          ]
+        },
+        {
+          "governorate": "TOZEUR",
+          "metrics": [
+            "16,2 °C",
+            "9,8 km/h",
+            "0 mm",
+            "28 AQI"
+          ]
+        },
+        {
+          "governorate": "TUNIS",
+          "metrics": [
+            "14,7 °C",
+            "13,5 km/h",
+            "0 mm",
+            "30 AQI"
+          ]
+        },
+        {
+          "governorate": "ZAGHOUAN",
+          "metrics": [
+            "14,1 °C",
+            "19,7 km/h",
+            "0 mm",
+            "23 AQI"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Desktop and mobile public layouts render without horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "Real Keycloak registration completes, grants student without admin, and preserves governorate selection",
+      "passed": true
+    },
+    {
+      "name": "Student Weather controls are read-only and backend rejects writes with 403",
+      "passed": true
+    },
+    {
+      "name": "Registered user creates and updates own MariaDB profile using readable forms",
+      "passed": true
+    },
+    {
+      "name": "Student creates, updates, embeds and publishes an Activity",
+      "passed": true
+    },
+    {
+      "name": "Semantic recommendations and RabbitMQ-derived assessment use the real Tunis weather and air data",
+      "passed": true
+    },
+    {
+      "name": "Browser synchronous call Météo → Qualité de l’air : Consulter la qualité de l’air",
+      "passed": true
+    },
+    {
+      "name": "Browser synchronous call Prévisions → Météo : Consulter la météo courante",
+      "passed": true
+    },
+    {
+      "name": "Browser synchronous call Qualité de l’air → Prévisions : Consulter les prévisions",
+      "passed": true
+    },
+    {
+      "name": "Browser synchronous call Qualité de l’air → DataHub : Consulter les contrôles qualité",
+      "passed": true
+    },
+    {
+      "name": "Browser synchronous call Activités → Météo : Vérifier la météo pour une activité",
+      "passed": true
+    },
+    {
+      "name": "Browser synchronous call Activités → Prévisions : Consulter les prévisions d’une activité",
+      "passed": true
+    },
+    {
+      "name": "Browser synchronous call Activités → Mon profil : Consulter mes préférences",
+      "passed": true
+    },
+    {
+      "name": "Browser synchronous call Mon profil → Activités : Consulter une activité depuis mon profil",
+      "passed": true
+    },
+    {
+      "name": "Browser synchronous call DataHub → Activités : Vérifier la fiche source d’une activité",
+      "passed": true
+    },
+    {
+      "name": "Browser received-events view weather",
+      "passed": true
+    },
+    {
+      "name": "Browser received-events view forecast",
+      "passed": true
+    },
+    {
+      "name": "Browser received-events view air-quality",
+      "passed": true
+    },
+    {
+      "name": "Browser received-events view user",
+      "passed": true
+    },
+    {
+      "name": "Browser received-events view activity",
+      "passed": true
+    },
+    {
+      "name": "Browser received-events view datahub",
+      "passed": true
+    },
+    {
+      "name": "Activity deletion is persisted and returns 404",
+      "passed": true
+    },
+    {
+      "name": "Own profile deletion is persisted and returns 404",
+      "passed": true
+    },
+    {
+      "name": "Logout returns to the public page without a sidebar",
+      "passed": true
+    },
+    {
+      "name": "Existing administrator login works",
+      "passed": true
+    },
+    {
+      "name": "Admin frontend create/read/update/delete Météo",
+      "passed": true
+    },
+    {
+      "name": "Admin frontend create/read/update/delete Qualité de l’air",
+      "passed": true
+    },
+    {
+      "name": "Admin frontend create/read/update/delete Prévisions",
+      "passed": true
+    },
+    {
+      "name": "Admin frontend create/read/update/delete Qualité des données",
+      "passed": true
+    },
+    {
+      "name": "No uncaught browser JavaScript errors",
+      "passed": true
+    }
+  ],
+  "fixtureActivityId": null,
+  "registrationTestUsername": "region-review-1798473989916"
+}

@@ -393,26 +393,6 @@
       ]
     },
     {
-      "name": "Alert design",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/api/alerts/design"
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
-              "pm.test(\"Design contract\",()=>pm.expect(pm.response.json().businessImplemented).to.eql(false));"
-            ]
-          }
-        }
-      ]
-    },
-    {
       "name": "Air quality design",
       "request": {
         "method": "GET",
@@ -458,27 +438,6 @@
         "method": "GET",
         "header": [],
         "url": "{{baseUrl}}/openapi/weather"
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"OpenAPI 200\",()=>pm.response.to.have.status(200));",
-              "pm.test(\"OpenAPI schema\",()=>pm.expect(pm.response.json()).to.have.property(\"openapi\"));",
-              "pm.test(\"Try-it-out uses Gateway origin\",()=>pm.expect(pm.response.json().servers[0].url).to.eql(\"/\"));"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "alert OpenAPI",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/openapi/alert"
       },
       "event": [
         {

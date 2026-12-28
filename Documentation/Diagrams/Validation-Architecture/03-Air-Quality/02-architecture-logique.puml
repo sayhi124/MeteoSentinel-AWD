@@ -1,0 +1,70 @@
+@startuml
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #356B68
+skinparam ArrowFontSize 14
+skinparam ArrowThickness 1.5
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam nodesep 40
+skinparam ranksep 55
+skinparam padding 10
+skinparam titleFontSize 26
+skinparam titleFontColor #123B3C
+skinparam footerFontColor #587574
+skinparam footerFontSize 12
+skinparam rectangleBackgroundColor #EDF5F1
+skinparam rectangleBorderColor #356B68
+skinparam componentBackgroundColor #EDF5F1
+skinparam componentBorderColor #356B68
+skinparam nodeBackgroundColor #F5F8FA
+skinparam nodeBorderColor #356B68
+skinparam databaseBackgroundColor #E2F0E7
+skinparam databaseBorderColor #236851
+skinparam packageBackgroundColor #FAFCFB
+skinparam packageBorderColor #8EAAA3
+skinparam classBackgroundColor #EDF5F1
+skinparam classBorderColor #356B68
+skinparam classHeaderBackgroundColor #D8EAE1
+skinparam usecaseBackgroundColor #EDF5F1
+skinparam usecaseBorderColor #356B68
+skinparam noteBackgroundColor #FFF7DD
+skinparam noteBorderColor #B7A571
+
+title Air Quality · Qualité de l’air\nArchitecture logique
+
+left to right direction
+component "Gateway\n/api/air-quality" as gw
+package "Air Quality · Spring Boot" {
+ component "Contrôleur REST\nCRUD / historique / mesure courante" as api
+ component "MeasurementStore\nvalidation / ordre temporel" as store
+ component "SqlOutbox + relais" as outbox
+ component "SqlContextInbox\ncontexte reçu par ville" as inbox
+ component "ContextController / PeerClient" as peer
+}
+database "MySQL\nmeasurements\nevent_outbox / context_messages" as db
+component "Forecast + DataHub" as peers
+queue "RabbitMQ · meteo.events" as mq
+component "DataHub + Weather + Activity" as receivers
+gw --> api : REST / JWT
+gw --> peer : lecture de contexte distant
+api --> store
+store --> db : transaction mesure + outbox
+outbox --> db : lire / retirer après confirmation
+outbox --> mq : AirQualityUpdated
+mq --> receivers
+mq --> inbox : ForecastUpdated / ForecastDeleted
+inbox --> db : contexte local
+peer --> peers : REST synchrone · prévision / contrôles
+note bottom of store
+Le payload décrit la mesure courante effective après mutation.
+Une suppression peut restaurer une mesure historique encore disponible.
+Le service reçoit aussi son reçu EventArchived et le journalise.
+end note
+footer MétéoSentinel | Architecture Web Distribuée
+@enduml

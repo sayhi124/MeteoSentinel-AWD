@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-12-28T16:18:19.291244+00:00",
+  "databaseContainersRestarted": [
+    "meteosentinel-complete-weather-db-1",
+    "meteosentinel-complete-forecast-db-1",
+    "meteosentinel-complete-air-quality-db-1",
+    "meteosentinel-complete-user-db-1",
+    "meteosentinel-complete-activity-db-1",
+    "meteosentinel-complete-datahub-db-1",
+    "meteosentinel-complete-keycloak-db-1"
+  ],
+  "businessDatabaseTypes": [
+    "PostgreSQL",
+    "MongoDB",
+    "MySQL",
+    "MariaDB",
+    "Qdrant",
+    "ClickHouse"
+  ],
+  "all24ProviderRecordsPreserved": true,
+  "userProfilePreserved": true,
+  "activityCatalogAndSemanticVectorsPreserved": true,
+  "freshKeycloakAuthenticationPassed": true,
+  "registrationAndSubjectMapperPersisted": true,
+  "temporaryTestAccountStillAbsentAfterRestart": true,
+  "all25ContainersHealthyAfterRecovery": true,
+  "volumesDeleted": false,
+  "recoveryNote": "An early Air Quality read returned 503 while connections and service discovery recovered. After recovery, all 24 regions and all persistence checks passed.",
+  "cachedImportReconcilesAll24VersionsWithoutWrites": true,
+  "etlSafetyTestsPassed": 3
+}

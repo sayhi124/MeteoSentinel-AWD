@@ -49,6 +49,6 @@ class ActivityObservabilityIntegrationTest {
         assertEquals(200,http.getForEntity("/actuator/metrics/jvm.memory.used",Map.class).getStatusCode().value());
         assertEquals(200,http.getForEntity("/actuator/metrics/http.server.requests",Map.class).getStatusCode().value());
         assertEquals(404,http.getForEntity("/actuator/env",Map.class).getStatusCode().value());
-        assertEquals(501,http.getForEntity("/api/activities/recommendations",Map.class).getStatusCode().value());
+        assertEquals(400,http.getForEntity("/api/activities/recommendations",Map.class).getStatusCode().value());
     }
 }
