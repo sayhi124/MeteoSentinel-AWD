@@ -22,6 +22,6 @@ Chaque service métier dispose d’une image Docker et d’une base dédiée. Eu
 
 ## Diagrammes finaux
 
-[24 diagrammes et sources](Diagrams/Validation-Architecture/README.md) : architectures physique et logique, cas d’utilisation et classes d’analyse. Le déploiement comprend 25 conteneurs, dont deux instances de chaque service métier. React est servi par le Gateway ; le collecteur météo Python est une commande extérieure à Docker.
+[24 diagrammes révisés](Diagrams/Validation-Architecture/README.md) : architectures physique et logique, cas d’utilisation et classes d’analyse. Le déploiement comprend 25 conteneurs, dont deux instances de chaque service métier. React est servi par le Gateway ; le collecteur météo Python est une commande extérieure à Docker.
 
 Les bases métier sont PostgreSQL, MongoDB, MySQL, MariaDB, Qdrant et ClickHouse. Keycloak possède son propre PostgreSQL. Le worker MiniLM fournit des vecteurs de 384 dimensions ; les contextes et évaluations Activity restent des payloads Qdrant sans vecteur.

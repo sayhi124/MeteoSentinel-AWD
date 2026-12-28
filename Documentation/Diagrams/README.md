@@ -5,6 +5,6 @@ La version finale comprend **24 diagrammes** : quatre vues générales et quatre
 - [Dossier complet et index](Validation-Architecture/README.md)
 - [PDF complet](Validation-Architecture/MeteoSentinel-Diagrammes-Complets.pdf)
 - [Architecture globale actuelle](architecture-globale.png)
-- [Cas d’utilisation généraux](cas-utilisation.svg)
+- [Galerie des 24 images](Validation-Architecture/index.html)
 
-Les PDF, SVG, PNG et sources PlantUML du dossier `Validation-Architecture` font référence à la version intégrée actuelle. Les autres anciens fichiers Mermaid sont conservés comme documents de conception historiques et ne remplacent pas les diagrammes finaux.
+Les PNG et PDF du dossier `Validation-Architecture` correspondent à la révision actuelle. Les anciennes sources PlantUML restent consultables dans l’historique Git ; les autres fichiers Mermaid conservés ici documentent des étapes de conception antérieures.

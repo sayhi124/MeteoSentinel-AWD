@@ -1,122 +1,194 @@
 [
   {
     "scope": "00-General",
-    "type": "Architecture physique",
-    "source": "00-General/01-architecture-physique.puml"
+    "type": "01-architecture-physique",
+    "file": "00-General/01-architecture-physique.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "7585cdafbb0cfb08510ecc037ca3e02c1413c53c4bafae75e0c73750786322c1"
   },
   {
     "scope": "00-General",
-    "type": "Architecture logique",
-    "source": "00-General/02-architecture-logique.puml"
+    "type": "02-architecture-logique",
+    "file": "00-General/02-architecture-logique.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "aea316b7e3ce388209f4be8e82bc7f00247c72cc7b8bd1e64dd72bfb45f8ee5a"
   },
   {
     "scope": "00-General",
-    "type": "Cas d’utilisation",
-    "source": "00-General/03-cas-utilisation.puml"
+    "type": "03-cas-utilisation",
+    "file": "00-General/03-cas-utilisation.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "f226102b893d19f5b74cc4054d442c5e873df384b7c8adb559cd42167023319f"
   },
   {
     "scope": "00-General",
-    "type": "Classes d’analyse",
-    "source": "00-General/04-classes-analyse.puml"
+    "type": "04-classes-analyse",
+    "file": "00-General/04-classes-analyse.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "37b8ebe2458db74be76bf69769304274e9abb9b961200f2e5ec95c96b77c090b"
   },
   {
     "scope": "01-Forecast",
-    "type": "Architecture physique",
-    "source": "01-Forecast/01-architecture-physique.puml"
-  },
-  {
-    "scope": "02-Activity",
-    "type": "Architecture physique",
-    "source": "02-Activity/01-architecture-physique.puml"
-  },
-  {
-    "scope": "03-Air-Quality",
-    "type": "Architecture physique",
-    "source": "03-Air-Quality/01-architecture-physique.puml"
-  },
-  {
-    "scope": "04-DataHub",
-    "type": "Architecture physique",
-    "source": "04-DataHub/01-architecture-physique.puml"
-  },
-  {
-    "scope": "05-Weather",
-    "type": "Architecture physique",
-    "source": "05-Weather/01-architecture-physique.puml"
+    "type": "01-architecture-physique",
+    "file": "01-Forecast/01-architecture-physique.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "9f6fe6ead316dc4789976fc07b47a2956e65ebb95fc754c268db6b1ce99f2888"
   },
   {
     "scope": "01-Forecast",
-    "type": "Architecture logique",
-    "source": "01-Forecast/02-architecture-logique.puml"
-  },
-  {
-    "scope": "02-Activity",
-    "type": "Architecture logique",
-    "source": "02-Activity/02-architecture-logique.puml"
-  },
-  {
-    "scope": "03-Air-Quality",
-    "type": "Architecture logique",
-    "source": "03-Air-Quality/02-architecture-logique.puml"
-  },
-  {
-    "scope": "05-Weather",
-    "type": "Architecture logique",
-    "source": "05-Weather/02-architecture-logique.puml"
-  },
-  {
-    "scope": "04-DataHub",
-    "type": "Architecture logique",
-    "source": "04-DataHub/02-architecture-logique.puml"
+    "type": "02-architecture-logique",
+    "file": "01-Forecast/02-architecture-logique.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "64ff91965d75b30afab58117af7fd507e00a72a3b59acda4f3573bb1e91c5d6a"
   },
   {
     "scope": "01-Forecast",
-    "type": "Cas d’utilisation",
-    "source": "01-Forecast/03-cas-utilisation.puml"
-  },
-  {
-    "scope": "02-Activity",
-    "type": "Cas d’utilisation",
-    "source": "02-Activity/03-cas-utilisation.puml"
-  },
-  {
-    "scope": "03-Air-Quality",
-    "type": "Cas d’utilisation",
-    "source": "03-Air-Quality/03-cas-utilisation.puml"
-  },
-  {
-    "scope": "05-Weather",
-    "type": "Cas d’utilisation",
-    "source": "05-Weather/03-cas-utilisation.puml"
-  },
-  {
-    "scope": "04-DataHub",
-    "type": "Cas d’utilisation",
-    "source": "04-DataHub/03-cas-utilisation.puml"
+    "type": "03-cas-utilisation",
+    "file": "01-Forecast/03-cas-utilisation.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "9975abbfba0a7d17e6af849f7bddc092cbd3793dba1c7cbe2877beed79002477"
   },
   {
     "scope": "01-Forecast",
-    "type": "Classes d’analyse",
-    "source": "01-Forecast/04-classes-analyse.puml"
+    "type": "04-classes-analyse",
+    "file": "01-Forecast/04-classes-analyse.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "1747d1688e3edbdfa23e6312a26bc48aa30b3cf1d0989d0aaa7bb3c38b09b1f0"
   },
   {
     "scope": "02-Activity",
-    "type": "Classes d’analyse",
-    "source": "02-Activity/04-classes-analyse.puml"
+    "type": "01-architecture-physique",
+    "file": "02-Activity/01-architecture-physique.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "119a4ef2fd5e006c58665bcb56adbea10c9230ed9382953a2c9458f4f3173a3d"
   },
   {
-    "scope": "05-Weather",
-    "type": "Classes d’analyse",
-    "source": "05-Weather/04-classes-analyse.puml"
+    "scope": "02-Activity",
+    "type": "02-architecture-logique",
+    "file": "02-Activity/02-architecture-logique.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "dd939ec4d406662310bf861ee32bc18b23bb89ca51bf9db75e1355f570423832"
+  },
+  {
+    "scope": "02-Activity",
+    "type": "03-cas-utilisation",
+    "file": "02-Activity/03-cas-utilisation.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "60fbd619af3142bde84519d1a12b80f428e82dc7d91102fb1f68067a56f01ea3"
+  },
+  {
+    "scope": "02-Activity",
+    "type": "04-classes-analyse",
+    "file": "02-Activity/04-classes-analyse.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "6b0a3210ed9cd436920f0877cbae75bd76d8adef60f11b3e235412bea0eceade"
   },
   {
     "scope": "03-Air-Quality",
-    "type": "Classes d’analyse",
-    "source": "03-Air-Quality/04-classes-analyse.puml"
+    "type": "01-architecture-physique",
+    "file": "03-Air-Quality/01-architecture-physique.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "60e10db6441ababf8c142a2147f80d23523191fb0b0850db1cb307569045d4b7"
+  },
+  {
+    "scope": "03-Air-Quality",
+    "type": "02-architecture-logique",
+    "file": "03-Air-Quality/02-architecture-logique.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "2970553e042fe042247c6090cea268b322b81de0c9d351b0637db3dd9ef2ccaf"
+  },
+  {
+    "scope": "03-Air-Quality",
+    "type": "03-cas-utilisation",
+    "file": "03-Air-Quality/03-cas-utilisation.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "a8e14e62dce00d8d4248dc10846d008830c7b18ec5d7ee0e1ae9412714d9c6fb"
+  },
+  {
+    "scope": "03-Air-Quality",
+    "type": "04-classes-analyse",
+    "file": "03-Air-Quality/04-classes-analyse.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "f4f73b63da08c5a4b4311418027cd016faf67caebba893a03dacb97ec5997aa7"
   },
   {
     "scope": "04-DataHub",
-    "type": "Classes d’analyse",
-    "source": "04-DataHub/04-classes-analyse.puml"
+    "type": "01-architecture-physique",
+    "file": "04-DataHub/01-architecture-physique.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "bc3dc04645500c40c922a46c57aaf307c96f3353513b6fbc244748018c8dbc15"
+  },
+  {
+    "scope": "04-DataHub",
+    "type": "02-architecture-logique",
+    "file": "04-DataHub/02-architecture-logique.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "078a426b28cb8d38651107e88c3ea535e36e943789b987cf97ccb8d5c2cb6fce"
+  },
+  {
+    "scope": "04-DataHub",
+    "type": "03-cas-utilisation",
+    "file": "04-DataHub/03-cas-utilisation.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "dc7fd070586f2355f8c3fe6660f9652701bcd9565c719d00bc59d31df4c73020"
+  },
+  {
+    "scope": "04-DataHub",
+    "type": "04-classes-analyse",
+    "file": "04-DataHub/04-classes-analyse.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "3fef4dfb013e06baf94d98def94435f43bb995dc3d0af55740779d414dbd53ad"
+  },
+  {
+    "scope": "05-Weather",
+    "type": "01-architecture-physique",
+    "file": "05-Weather/01-architecture-physique.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "e0de3fd50cd82d9d460e843b87a27f51e06f855611223f13049c894a96425148"
+  },
+  {
+    "scope": "05-Weather",
+    "type": "02-architecture-logique",
+    "file": "05-Weather/02-architecture-logique.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "21de6181beba0d2ca9adb13a71668702551b73ad786ddbd2decef545a0d723f4"
+  },
+  {
+    "scope": "05-Weather",
+    "type": "03-cas-utilisation",
+    "file": "05-Weather/03-cas-utilisation.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "9168722fb4455d4da5f3254ead0dc11be43f8fb0601d2cc04502f5952f7e696c"
+  },
+  {
+    "scope": "05-Weather",
+    "type": "04-classes-analyse",
+    "file": "05-Weather/04-classes-analyse.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "976987d5e51ad5ef22f5be9f1fd01e6be1b70dc6d7af3449b01bc259bf9b7354"
   }
 ]
