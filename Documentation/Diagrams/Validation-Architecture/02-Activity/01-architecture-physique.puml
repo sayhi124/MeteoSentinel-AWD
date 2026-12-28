@@ -57,7 +57,7 @@ node "Poste Windows / WSL2 · Docker Engine" {
   database "Qdrant :6333\nactivity_catalog_v1 / activity_context_v1\n1 conteneur / volume persistant" as db
  }
  component "Services pairs\nForecast / Air Quality / Weather / User" as peers
- 
+
 component "Embedding Worker\nFastAPI / ONNX :8090" as emb
 database "Volume partagé\nOutbox Activity" as outbox
 r1 --> emb : POST /embed

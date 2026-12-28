@@ -57,7 +57,7 @@ node "Poste Windows / WSL2 · Docker Engine" {
   database "ClickHouse :8123\ndatahub_db\n1 conteneur / volume persistant" as db
  }
  component "Services pairs\nActivity" as peers
- 
+
 }
 actor Navigateur as browser
 browser --> gw : localhost:8180

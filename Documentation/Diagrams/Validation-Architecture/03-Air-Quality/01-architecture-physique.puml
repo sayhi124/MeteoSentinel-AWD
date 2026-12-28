@@ -57,7 +57,7 @@ node "Poste Windows / WSL2 · Docker Engine" {
   database "MySQL :3306\nair_quality_db\n1 conteneur / volume persistant" as db
  }
  component "Services pairs\nForecast / DataHub" as peers
- 
+
 }
 actor Navigateur as browser
 browser --> gw : localhost:8180

@@ -57,7 +57,7 @@ node "Poste Windows / WSL2 · Docker Engine" {
   database "PostgreSQL :5432\nweather_db\n1 conteneur / volume persistant" as db
  }
  component "Services pairs\nAir Quality" as peers
- 
+
 }
 actor Navigateur as browser
 browser --> gw : localhost:8180

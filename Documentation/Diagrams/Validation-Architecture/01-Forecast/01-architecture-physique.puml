@@ -57,7 +57,7 @@ node "Poste Windows / WSL2 · Docker Engine" {
   database "MongoDB :27017\nforecast_db\n1 conteneur / volume persistant" as db
  }
  component "Services pairs\nWeather" as peers
- 
+
 }
 actor Navigateur as browser
 browser --> gw : localhost:8180
