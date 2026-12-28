@@ -10,7 +10,7 @@ const {chromium} = require('../.tools/postman/node_modules/playwright-core');
     await page.goto('http://127.0.0.1:8180/swagger-ui/index.html',{waitUntil:'networkidle'});
     await page.locator('.opblock').first().waitFor({timeout:30000});
     const options=await page.locator('.topbar select option').allTextContents();
-    if(options.length!==7)throw new Error('Expected seven Swagger service choices: '+JSON.stringify(options));
+    if(options.length!==6)throw new Error('Expected six Swagger service choices: '+JSON.stringify(options));
     await page.screenshot({path:path.join(output,'swagger-portal.png'),fullPage:true});
     const list=page.locator('.opblock-get').filter({has:page.locator('.opblock-summary-path[data-path="/api/activities"]')});
     await list.locator('.opblock-summary').click();
@@ -24,6 +24,6 @@ const {chromium} = require('../.tools/postman/node_modules/playwright-core');
     await page.waitForFunction(()=>document.querySelector('.info .title')?.textContent.includes('Forecast'));
     await page.screenshot({path:path.join(output,'swagger-forecast.png'),fullPage:true});
     fs.writeFileSync(path.join(output,'swagger-browser-check.json'),JSON.stringify({services:options,url:page.url(),tryItOutUrl:response.url(),tryItOutStatus:response.status(),passed:true},null,2));
-    console.log('Seven service options verified and portal screenshot captured');
+    console.log('Six service options verified and portal screenshot captured');
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exit(1);});

@@ -1,80 +1,51 @@
-# MétéoSentinel — Validation 1 / AWD
+# MétéoSentinel
 
-**Version intégrée : `main`.** [Comparaison des branches et configuration commune](Documentation/Team-Integration.md), [Gateway, Swagger et preuves de test](Documentation/API-Gateway-Workshop.md). Activity et Forecast disposent de CRUD persistants ; DataHub reste au niveau du socle publié. Les paragraphes S4 ci-dessous décrivent la livraison historique initiale.
+Six microservices Spring Boot exposent des API métier derrière la passerelle. Chaque service possède sa base, appelle au moins un autre service en HTTP et publie et reçoit des messages RabbitMQ.
 
-Une plateforme de choix d’activités et de créneaux expliqués à partir de météo, qualité de l’air et préférences. **S4 : conception et projets initialisés, pas un produit terminé.** Le métier commence après validation de l’enseignant. Les routes métier retournent volontairement **501 Not Implemented** ; le portail montre la conception et l’état réel des services.
-
-## Équipe et données exclusives
-
-|Membre|Microservice|Moteur prévu|
+| Service | Base en Docker | Ressource CRUD |
 |---|---|---|
-|Nour Maroufi|Weather|PostgreSQL|
-|Dhia Borzli|Forecast|MongoDB|
-|Mohamed Hedi Bejaoui|Alert|Redis|
-|Kaouther Nalouti|Air Quality|MySQL|
-|Ahmed Ben Mahmoud|User|MariaDB|
-|Mohamed Aziz Sayhi|Activity|Qdrant (vectoriel)|
-|Toute l’équipe|DataHub|ClickHouse|
+| Weather | PostgreSQL | `/api/weather/{city}/history` |
+| Forecast | MongoDB | `/api/forecasts/{city}/runs` |
+| Air Quality | MySQL | `/api/air-quality/{city}/history` |
+| User | MariaDB | `/api/users/me` |
+| Activity | Qdrant | `/api/activities` |
+| DataHub | ClickHouse | `/api/datahub/quality` |
 
-Nom du projet : MétéoSentinel. Six services individuels et un service commun DataHub.
+Pour les collections, `POST` crée une ressource et renvoie son URL dans `Location`. `GET` lit la collection. `GET`, `PUT` et `DELETE` agissent sur `/{id}`. Pour User, les quatre opérations utilisent directement `/me` et le sujet du JWT identifie le profil.
 
-## Structure
+## Démarrer dans Docker
 
-```
-Backend/                  7 projets métier + Gateway + Eureka + Config Server
-Frontend/                 portail React de conception
-Documentation/
-  Presentation/           présentation PPTX/PDF
-  Diagrams/               architecture globale, UML et séquences
-  Services/               modèles, API, échanges et pannes de chaque service
-  Evaluation/             vérifications techniques
-README.md
+Depuis le dossier qui contient `compose.yaml`, copier `.env.example` vers `.env`. Renseigner chaque ligne avec un secret distinct. Utiliser des valeurs hexadécimales pour les mots de passe intégrés aux URI. Docker importe le realm Keycloak au premier démarrage de sa base.
+
+```shell
+docker compose config --quiet
+docker compose up -d --build --scale forecast-service=2
+docker compose ps
 ```
 
-## Architecture
+Le portail et Swagger sont sur [la passerelle](http://localhost:8180/swagger-ui/index.html), le registre est sur [Eureka](http://localhost:8762), l’identité sur [Keycloak](http://localhost:8088) et les files sur [RabbitMQ](http://localhost:15672). Les répliques ont des identifiants Eureka distincts et partagent uniquement la base de leur service. Pour arrêter la pile et conserver ses données, utiliser `docker compose down`.
 
-React → Spring Cloud Gateway → services Spring Boot. Eureka : découverte ; Config Server : configuration ; Keycloak : identité/JWT ; OpenFeign : REST ; RabbitMQ : événements. Chaque service possède son propre moteur et ses credentials. [Architecture complète](Documentation/Architecture.md) · [Diagramme global](Documentation/Diagrams/architecture-globale.png) · [Source modifiable](Documentation/Diagrams/architecture-globale.mmd) · [Interactions et pannes](Documentation/Interactions.md).
+## Tester
 
-Activity utilise Qdrant pour la similarité sémantique du catalogue ; la pertinence vectorielle est distincte des contraintes météo numériques. DataHub commun utilise ClickHouse pour la traçabilité et les agrégats. Ces fonctions sont conçues, pas développées au stade S4.
-
-## Lancement local — Windows / PowerShell
-
-Pour le travail du chapitre 4 sur **Activity Service** : [découverte Eureka et observabilité](Documentation/Activity-Discovery-Observability.md). Le laboratoire démarre deux instances Activity, un registre Eureka et Qdrant réel, avec une vérification automatisée des pannes et de la reprise.
-
-Prérequis : JDK 17, Maven 3.6.3+, Node 22 pour reconstruire le portail, accès initial à Maven Central et npm.
+1. Dans IntelliJ, ouvrir le `pom.xml` à la racine du dépôt avec Java 17. Exécuter `mvn test` pour les tests Spring.
+2. Avec Docker démarré, ouvrir `http://localhost:8180/api/forecasts/design` plusieurs fois. Le champ `instanceId` permet de voir les deux instances Forecast.
+3. Pour une requête protégée, demander un jeton au client confidentiel de test. Avec PowerShell, récupérer le secret depuis le fichier local et créer une variable d’environnement pour la recette.
 
 ```powershell
-cd Frontend
-npm ci
-npm run build
-cd ..
-mvn -B -ntp verify
-powershell -ExecutionPolicy Bypass -File scripts/start.ps1 -SkipBuild
+$env:METEO_CLIENT_SECRET = ((Get-Content .env | Where-Object { $_ -like 'METEO_CLIENT_SECRET=*' }) -split '=',2)[1]
+$oidc = Invoke-RestMethod -Method Post -Uri 'http://localhost:8088/realms/meteosentinel/protocol/openid-connect/token' -Body @{
+    grant_type = 'client_credentials'
+    client_id = 'meteosentinel-cli'
+    client_secret = $env:METEO_CLIENT_SECRET
+    scope = 'activity.write'
+}
+$headers = @{ Authorization = "Bearer $($oidc.access_token)" }
+Invoke-RestMethod -Headers $headers -Uri 'http://localhost:8180/api/datahub/events'
+python scripts/test-compose.py --forecast-replicas 2
 ```
 
-Ouvrir **http://127.0.0.1:8180**. Config Server : 8889 ; Eureka : 8762 ; services : 8211–8217. Les processus sont liés à 127.0.0.1. Le profil local est sans authentification et sans bases externes : il prouve uniquement démarrage, configuration et routage. Il ne prétend pas simuler le métier.
+La recette crée ses données, vérifie les lectures, les mises à jour, les appels entre services et l’archivage, puis supprime ses ressources. L’exécuter dans une pile de test avec un profil `/me` encore disponible pour le client de test. Les journaux de réception affichent `DataHub archived event` avec l’identifiant de corrélation. Pour tester le circuit breaker, arrêter Forecast, lire `/api/forecasts/design` jusqu’au HTTP 503, puis redémarrer Forecast et vérifier le retour au HTTP 200. La CI automatise cette séquence.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/verify.ps1
-powershell -ExecutionPolicy Bypass -File scripts/stop.ps1
-```
+Les paramètres du realm sont dans [realm.json](Backend/keycloak/realm.json). Si la base Keycloak contient déjà le realm d’un atelier précédent, reporter le client `meteosentinel-cli`, le scope optionnel `activity.write` et le mapper d’audience dans ce realm ou utiliser un nouveau projet Compose pour la recette. Le client Web utilise Authorization Code avec PKCE.
 
-Laisser 30–90 secondes au démarrage et à l’enregistrement Eureka. Les journaux sont dans `.run/` et exclus de Git. Le script stop vérifie le chemin exact du JAR avant d’arrêter un processus.
-
-## Environnement Docker prévu
-
-`compose.yaml` prépare sept bases dédiées, RabbitMQ et Keycloak. Copier `.env.example` vers `.env`, remplir tous les secrets localement, puis `docker compose config` et `docker compose up --build`. Les profils `secure,databases` activent JWT et configuration des bases prévues ; les adaptateurs métier restent à développer. Le profil local ne prouve pas les connexions de ces moteurs. **Docker n’était pas installé sur la machine de préparation : le démarrage Compose n’est pas revendiqué comme vérifié.**
-
-## Documentation et suivi
-
-[Présentation](Documentation/Presentation/MeteoSentinel-Validation1.pptx) · [PDF](Documentation/Presentation/MeteoSentinel-Validation1.pdf) · [Dossier technique](Documentation/Dossier-Technique.pdf) · [Tâches](TASKS.md) · [Organisation Git](Documentation/Organisation-Git.md).
-
-Les modèles, API et communications sont décrits pour la phase de conception. Les fonctionnalités métier, la recherche vectorielle et les traitements asynchrones seront intégrés après validation.
-
-## Références techniques
-
-[Spring Cloud](https://spring.io/projects/spring-cloud/) · [Keycloak](https://www.keycloak.org/securing-apps/overview) · [Open-Meteo](https://open-meteo.com/en/docs) · [RabbitMQ](https://www.rabbitmq.com/docs/reliability) · [Qdrant](https://qdrant.tech/documentation/) · [ClickHouse](https://clickhouse.com/docs/).
-
-## État de vérification du rendu
-
-Le dépôt est public, les fichiers de présentation et le diagramme sont accessibles sans authentification, et les vérifications Maven/React réussissent dans GitHub Actions. Les sept tickets de revue sont dans [Issues](https://github.com/sayhi124/MeteoSentinel-AWD/issues). [Texte de dépôt Blackboard](Documentation/Blackboard-Rendu.txt).
+[Contrats des échanges](Documentation/Interactions.md) · [Atelier Gateway](Documentation/API-Gateway-Workshop.md) · [Atelier Activity](Documentation/Activity-Discovery-Observability.md). Les présentations, dossiers PDF et relevés de validation S4 conservés dans `Documentation` décrivent la remise historique.

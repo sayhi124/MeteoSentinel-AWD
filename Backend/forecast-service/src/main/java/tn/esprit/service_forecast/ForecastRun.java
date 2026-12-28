@@ -13,5 +13,14 @@ public record ForecastRun(
         @MongoId(FieldType.STRING) UUID id,
         String cityCode,
         Instant issuedAt,
-        List<ForecastHour> hours) {
+        List<ForecastHour> hours,
+        @com.fasterxml.jackson.annotation.JsonIgnore Boolean pendingPublication,
+        @com.fasterxml.jackson.annotation.JsonIgnore Boolean deleted) {
+
+    @org.springframework.data.annotation.PersistenceCreator
+    public ForecastRun {}
+
+    public ForecastRun(UUID id, String cityCode, Instant issuedAt, List<ForecastHour> hours) {
+        this(id, cityCode, issuedAt, hours, true, false);
+    }
 }

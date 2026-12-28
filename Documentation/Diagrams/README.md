@@ -1,6 +1,6 @@
 # Diagrammes du projet
 
-[Architecture globale en image](architecture-globale.png) · [Cas d’utilisation](cas-utilisation.svg)
+[Architecture globale](architecture-globale.mmd) · [Cas d’utilisation](cas-utilisation.svg)
 
 Les schémas ci-dessous sont une conception proposée ; ils ne prétendent pas représenter un métier déjà réalisé. Config Server, Eureka et Gateway sont vérifiés localement.
 
@@ -18,20 +18,20 @@ flowchart TB
  subgraph M[Services Spring Boot — bases exclusives]
  W[Weather / Nour] --> WP[(PostgreSQL)]
  FC[Forecast / Dhia] --> FM[(MongoDB)]
- AL[Alert / Mohamed Hedi] --> AR[(Redis AOF)]
  AQ[Air Quality / Kaouther] --> AM[(MySQL)]
  US[User / Ahmed] --> UM[(MariaDB)]
  AC[Activity / Mohamed Aziz] --> AV[(Qdrant vectoriel)]
  DH[DataHub commun] --> DC[(ClickHouse)]
  end
- G --> W & FC & AL & AQ & US & AC & DH
+ G --> W & FC & AQ & US & AC & DH
  M -. enregistrement / heartbeat .-> E
  K -. JWT validé aussi par services .-> M
- AC -->|OpenFeign| W & FC & AQ & US
+ AC -->|HTTP| W & FC & AQ & US
  W & FC & AQ & US & AC -->|événements| R[RabbitMQ]
- R --> AL & DH
- AL -->|AlertRaised| R
- subgraph D[Docker Compose — cible après validation]
+ R --> DH
+ DH -->|EventArchived| R
+ R --> W & FC & AQ & US & AC
+ subgraph D[Docker Compose]
  K
  G
  E
@@ -73,23 +73,6 @@ class AirQualityIndex {
   +String indexType
 }
 AirQualitySample "1" --> "1" AirQualityIndex : contient
-```
-
-## Alert service classes
-
-```mermaid
-classDiagram
-class AlertRule {
-  +UUID id
-  +String ruleVersion
-  +Double threshold
-}
-class WeatherAlert {
-  +UUID id
-  +AlertLevel level
-  +AlertStatus status
-}
-AlertRule "1" --> "*" WeatherAlert : contient
 ```
 
 ## Datahub service classes
@@ -215,33 +198,22 @@ sequenceDiagram
  A-->>U: résultats ou 503 si données indispensables absentes
 ```
 
-## Sequence evenements
+## Séquence des événements
 
 ```mermaid
 sequenceDiagram
  participant F as Forecast
- participant DB as forecast_db
- participant Q as RabbitMQ
- participant A as Alert
- participant AD as alert_db
- participant U as User
- participant H as DataHub
- F->>DB: Prévu : Mongo replica set, version + outbox
- F->>Q: ForecastUpdated(eventId)
- Q-->>F: Publisher confirm
- par File Alert
-  Q->>A: Nouvelle version
-  A->>AD: Vérifier inbox et calculer règle
-  A->>U: Lire consentement autorisé
-  U-->>A: Préférence actuelle
-  A->>AD: Prévu : écriture atomique Redis alerte + clé inbox
-  A-->>Q: ACK après écriture
- and File DataHub
-  Q->>H: Copie de la nouvelle version
-  H->>H: ClickHouse, eventId stable et lecture dédupliquée
-  H-->>Q: ACK après écriture
- end
- Note over F,H: Conception après validation : livraison au moins une fois, idempotence et reprise à développer
- Note over Q,H: Retry borné puis quarantaine, rejeu avec eventId stable
-```
-
+ participant M as MongoDB
+ participant R as RabbitMQ
+ participant D as DataHub
+ participant C as ClickHouse
+ F->>M: Enregistrer la version avec publication en attente
+ F->>R: ForecastUpdated
+ R-->>F: Confirmation du broker
+ F->>M: Retirer le marqueur de publication
+ R->>D: Livrer ForecastUpdated
+ D->>C: Archiver par eventId
+ D->>R: EventArchived pour Forecast
+ R-->>D: Confirmation du broker
+ D-->>R: Acquitter ForecastUpdated
+ R->>F: Livrer EventArchived```

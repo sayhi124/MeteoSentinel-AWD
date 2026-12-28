@@ -4,7 +4,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.http.*;
 @RestController
 public class DesignController {
- @GetMapping("/api/air-quality/design") public Map<String,Object> design(){return Map.of("service","air-quality-service","owner","Kaouther Nalouti","database","air_quality_db","databaseType","MySQL","stage","VALIDATION_1_SKELETON","businessImplemented",false,"databaseConnected",false);}
+ @GetMapping("/api/air-quality/design") public Map<String,Object> design(){return Map.of("service","air-quality-service","owner","Kaouther Nalouti","database","air_quality_db","databaseType","MySQL","stage","BUSINESS_API","businessImplemented",true);}
  @RequestMapping(value={"/api/air-quality","/api/air-quality/**"})
  @io.swagger.v3.oas.annotations.Hidden
  @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode="501",description="Business implementation pending")

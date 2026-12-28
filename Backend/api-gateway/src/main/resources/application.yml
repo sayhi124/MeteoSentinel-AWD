@@ -15,12 +15,6 @@ spring:
                 - Path=/openapi/weather
               filters:
                 - SetPath=/v3/api-docs
-            - id: alert-openapi
-              uri: lb://alert-service
-              predicates:
-                - Path=/openapi/alert
-              filters:
-                - SetPath=/v3/api-docs
             - id: air-quality-openapi
               uri: lb://air-quality-service
               predicates:
@@ -55,6 +49,12 @@ spring:
               uri: lb://weather-service
               predicates:
                 - Path=/api/weather,/api/weather/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: weatherApi
+                    fallbackUri: forward:/fallback/services/weather
+                    statusCodes: [500, 502, 503, 504]
             - id: forecast-read-resilient
               uri: lb://forecast-service
               predicates:
@@ -70,26 +70,52 @@ spring:
               uri: lb://forecast-service
               predicates:
                 - Path=/api/forecasts,/api/forecasts/**
-            - id: alert-service
-              uri: lb://alert-service
-              predicates:
-                - Path=/api/alerts,/api/alerts/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: forecastApi
+                    fallbackUri: forward:/fallback/services/forecast
+                    statusCodes: [500, 502, 503, 504]
             - id: air-quality-service
               uri: lb://air-quality-service
               predicates:
                 - Path=/api/air-quality,/api/air-quality/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: airqualityApi
+                    fallbackUri: forward:/fallback/services/air-quality
+                    statusCodes: [500, 502, 503, 504]
             - id: user-service
               uri: lb://user-service
               predicates:
                 - Path=/api/users,/api/users/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: userApi
+                    fallbackUri: forward:/fallback/services/user
+                    statusCodes: [500, 502, 503, 504]
             - id: activity-service
               uri: lb://activity-service
               predicates:
                 - Path=/api/activities,/api/activities/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: activityApi
+                    fallbackUri: forward:/fallback/services/activity
+                    statusCodes: [500, 502, 503, 504]
             - id: datahub-service
               uri: lb://datahub-service
               predicates:
                 - Path=/api/datahub,/api/datahub/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: datahubApi
+                    fallbackUri: forward:/fallback/services/datahub
+                    statusCodes: [500, 502, 503, 504]
 eureka:
   client:
     service-url:
@@ -112,8 +138,6 @@ springdoc:
     urls:
       - name: Weather
         url: /openapi/weather
-      - name: Alert
-        url: /openapi/alert
       - name: Air-Quality
         url: /openapi/air-quality
       - name: User

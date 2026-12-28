@@ -1,6 +1,6 @@
 # Organisation Git et suivi
 
-Branche d’intégration `main`, branches `feature/weather`, `feature/forecast`, `feature/alert`, `feature/air-quality`, `feature/user`, `feature/activity`, `feature/datahub`. Une PR par changement, revue par un autre étudiant, Maven verify obligatoire en CI.
+Branche d’intégration `main`, branches `feature/weather`, `feature/forecast`, `feature/air-quality`, `feature/user`, `feature/activity`, `feature/datahub`. Une PR par changement, revue par un autre étudiant, Maven verify obligatoire en CI.
 
 Chaque microservice dispose d’une branche de développement et de tickets dédiés. Les changements sont intégrés par pull request, avec revue et vérification des contrats.
 
@@ -12,7 +12,7 @@ S4 : revue des frontières, modèles, APIs, nombre de services, bases et soutena
 
 ## Risques
 
-Sept moteurs augmentent l’exploitation : images et configurations figées, un profil de développement par service et intégration progressive. Modèle vectoriel non évalué : jeu de requêtes de pertinence relu par l’équipe avant l’intégration. API externe : cache daté et limites de débit. Données manquantes : réponse explicite. Authentification : JWT validé côté Gateway et service. Intégration tardive : stabiliser les contrats et effectuer des revues régulières.
+Six moteurs augmentent l’exploitation : images et configurations figées, un profil de développement par service et intégration progressive. Modèle vectoriel non évalué : jeu de requêtes de pertinence relu par l’équipe avant l’intégration. API externe : cache daté et limites de débit. Données manquantes : réponse explicite. Authentification : JWT validé côté Gateway et service. Intégration tardive : stabiliser les contrats et effectuer des revues régulières.
 
 ## État vérifié du dépôt
 

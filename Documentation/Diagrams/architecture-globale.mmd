@@ -9,20 +9,20 @@ flowchart TB
  subgraph M[Services Spring Boot — bases exclusives]
  W[Weather / Nour] --> WP[(PostgreSQL)]
  FC[Forecast / Dhia] --> FM[(MongoDB)]
- AL[Alert / Mohamed Hedi] --> AR[(Redis AOF)]
  AQ[Air Quality / Kaouther] --> AM[(MySQL)]
  US[User / Ahmed] --> UM[(MariaDB)]
  AC[Activity / Mohamed Aziz] --> AV[(Qdrant vectoriel)]
  DH[DataHub commun] --> DC[(ClickHouse)]
  end
- G --> W & FC & AL & AQ & US & AC & DH
+ G --> W & FC & AQ & US & AC & DH
  M -. enregistrement / heartbeat .-> E
  K -. JWT validé aussi par services .-> M
- AC -->|OpenFeign| W & FC & AQ & US
+ AC -->|HTTP| W & FC & AQ & US
  W & FC & AQ & US & AC -->|événements| R[RabbitMQ]
- R --> AL & DH
- AL -->|AlertRaised| R
- subgraph D[Docker Compose — cible après validation]
+ R --> DH
+ DH -->|EventArchived| R
+ R --> W & FC & AQ & US & AC
+ subgraph D[Docker Compose]
  K
  G
  E

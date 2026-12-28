@@ -28,12 +28,6 @@ Je souhaite gérer préférences et consentement.
 
 Recette : le serveur lie /me à mon identité ; le retrait cesse les futures notifications.
 
-### US-5 — Utilisateur
-
-Je souhaite comprendre une alerte.
-
-Recette : classe, facteurs dominants, version de règle et date des données sont visibles.
-
 ### US-6 — Administrateur
 
 Je souhaite contrôler qualité et erreurs des prévisions.
@@ -42,4 +36,4 @@ Recette : les références sont typées observation/réanalyse et les métriques
 
 ## Périmètre réaliste
 
-MVP après validation : trois villes tunisiennes, météo actuelle, 48 heures de prévision, un indice AQI documenté, catalogue limité, trois activités et alertes dans l’application. Hors périmètre initial : SMS, routage GPS, entraînement de modèle ML, promesse sanitaire. La recherche vectorielle utilise un modèle existant figé ; l’évaluation du modèle et son ingestion restent à développer.
+MVP après validation : trois villes tunisiennes, météo actuelle, 48 heures de prévision, un indice AQI documenté, catalogue limité, trois activités. Hors périmètre initial : SMS, routage GPS, entraînement de modèle ML, promesse sanitaire. La recherche vectorielle utilise un modèle existant figé ; l’évaluation du modèle et son ingestion restent à développer.

@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS event_outbox (
+    id VARCHAR(36) PRIMARY KEY,
+    body TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS measurements (
+    id VARCHAR(36) PRIMARY KEY,
+    city VARCHAR(64) NOT NULL,
+    valid_ms BIGINT NOT NULL,
+    body TEXT NOT NULL
+);

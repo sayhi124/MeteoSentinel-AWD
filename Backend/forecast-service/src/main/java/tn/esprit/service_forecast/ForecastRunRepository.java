@@ -7,7 +7,7 @@ import java.util.UUID;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 public interface ForecastRunRepository extends MongoRepository<ForecastRun, UUID> {
-    Optional<ForecastRun> findFirstByCityCodeOrderByIssuedAtDescIdDesc(String cityCode);
+    Optional<ForecastRun> findFirstByCityCodeAndDeletedNotOrderByIssuedAtDescIdDesc(String cityCode, Boolean deleted);
 
-    List<ForecastRun> findByCityCodeOrderByIssuedAtDescIdDesc(String cityCode);
+    List<ForecastRun> findByCityCodeAndDeletedNotOrderByIssuedAtDescIdDesc(String cityCode, Boolean deleted);
 }

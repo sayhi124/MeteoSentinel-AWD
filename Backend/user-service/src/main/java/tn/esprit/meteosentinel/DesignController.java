@@ -4,7 +4,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.http.*;
 @RestController
 public class DesignController {
- @GetMapping("/api/users/design") public Map<String,Object> design(){return Map.of("service","user-service","owner","Ahmed Ben Mahmoud","database","user_db","databaseType","MariaDB","stage","VALIDATION_1_SKELETON","businessImplemented",false,"databaseConnected",false);}
+ @GetMapping("/api/users/design") public Map<String,Object> design(){return Map.of("service","user-service","owner","Ahmed Ben Mahmoud","database","user_db","databaseType","MariaDB","stage","BUSINESS_API","businessImplemented",true);}
  @RequestMapping(value={"/api/users","/api/users/**"})
  @io.swagger.v3.oas.annotations.Hidden
  @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode="501",description="Business implementation pending")

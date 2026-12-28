@@ -41,7 +41,43 @@
             "id.token.claim": "false"
           }
         }
+      ],
+      "optionalClientScopes": [
+        "activity.write"
       ]
+    },
+    {
+      "clientId": "meteosentinel-cli",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${METEO_CLIENT_SECRET}",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "optionalClientScopes": [
+        "activity.write"
+      ],
+      "protocolMappers": [
+        {
+          "name": "api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "meteosentinel-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "clientScopes": [
+    {
+      "name": "activity.write",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true"
+      }
     }
   ]
 }

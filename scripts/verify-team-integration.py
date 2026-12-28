@@ -1,4 +1,4 @@
-"""Live Windows integration test: Eureka, Gateway, Activity/Qdrant, Forecast/MongoDB, DataHub scaffold."""
+"""Live Windows integration test: Eureka, Gateway, Activity/Qdrant, Forecast/MongoDB, DataHub."""
 from pathlib import Path
 import datetime,json,os,re,socket,subprocess,time,urllib.request,urllib.error
 
@@ -56,11 +56,11 @@ def registry():
     return {a['name'].lower():a for a in data['applications']['application']} if status==200 else {}
 
 def run():
-    for port in (8180,8762,8211,8212,8213,8214,8215,8216,8217,8232,27028,6343,6344):
+    for port in (8180,8762,8211,8212,8214,8215,8216,8217,8232,27028,6343,6344):
         with socket.socket() as s:
             if s.connect_ex(('127.0.0.1',port))==0:raise RuntimeError(f'Port {port} occupied; no existing process stopped')
     RUN.mkdir(parents=True)
-    report={'checks':CHECKS,'datahubStatus':'remote branch identical to main; scaffold only','startedAt':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    report={'checks':CHECKS,'startedAt':datetime.datetime.now(datetime.timezone.utc).isoformat()}
     try:
         mongo=ROOT/'.tools/mongodb-runtime/mongod.exe';qdrant=ROOT/'.tools/qdrant-runtime/qdrant.exe'
         if not mongo.exists() or not qdrant.exists():raise RuntimeError('Install official MongoDB and Qdrant runtimes in .tools first; see integration guide')
@@ -77,16 +77,16 @@ def run():
         app('forecast-a','forecast-service',8212,['--spring.data.mongodb.uri='+mongo_uri],wait_ready=False)
         app('forecast-b','forecast-service',8232,['--spring.data.mongodb.uri='+mongo_uri],wait_ready=False)
         app('datahub','datahub-service',8217,['--spring.profiles.active=integration'],wait_ready=False)
-        for name,port in [('weather',8211),('alert',8213),('air-quality',8214),('user',8215)]:
+        for name,port in [('weather',8211),('air-quality',8214),('user',8215)]:
             app(name,name+'-service',port,['--spring.profiles.active=local,integration'],wait_ready=False)
-        for port in (8211,8212,8213,8214,8215,8216,8217,8232):
+        for port in (8211,8212,8214,8215,8216,8217,8232):
             wait(lambda p=port:request(f'http://127.0.0.1:{p}/actuator/health')[0]==200,'service on '+str(port))
         app('gateway','api-gateway',8180,['--spring.profiles.active=integration','--spring.cloud.loadbalancer.cache.enabled=false'])
         wait(lambda:set(['activity-service','forecast-service','datahub-service','api-gateway']).issubset(registry()),'all Eureka registrations')
         instances=registry()['forecast-service']['instance'];instances=instances if isinstance(instances,list) else [instances]
         record('Shared Eureka contains all services and two Forecast instances',len(instances)==2,{'applications':list(registry()),'forecastInstances':len(instances)})
         wait(lambda:request(GATEWAY+'/api/datahub/design')[0]==200,'Gateway discovery cache')
-        record('DataHub scaffold reachable through Gateway',request(GATEWAY+'/api/datahub/design')[1]['service']=='datahub-service')
+        record('DataHub reachable through Gateway',request(GATEWAY+'/api/datahub/design')[1]['service']=='datahub-service')
         record('DataHub unfinished endpoint returns honest 501',request(GATEWAY+'/api/datahub')[0]==501)
         activity={'name':'Team cycling','description':'Integration test','category':'CYCLE','durationMinutes':30,'minTemperatureC':5,'maxTemperatureC':30,'maxWindKmh':20,'maxRainMm':1,'tags':['test']}
         status,a=request(GATEWAY+'/api/activities','POST',activity);record('Activity CREATE through Gateway/Eureka/Qdrant',status==201,{'status':status})
@@ -100,12 +100,12 @@ def run():
         record('Forecast current and history through Gateway',request(GATEWAY+'/api/forecasts/TUNIS')[1]['id']==fid and len(request(GATEWAY+'/api/forecasts/TUNIS/runs')[1])==1)
         forecast['hours'][0]['apparentC']=22.0
         record('Forecast UPDATE persisted in MongoDB',request(base,'PUT',forecast)[1]['hours'][0]['apparentC']==22.0)
-        for service,path in [('activity','/api/activities'),('forecast','/api/forecasts/{city}'),('weather','/api/weather/design'),('alert','/api/alerts/design'),('air-quality','/api/air-quality/design'),('user','/api/users/design'),('datahub','/api/datahub/design')]:
+        for service,path in [('activity','/api/activities'),('forecast','/api/forecasts/{city}'),('weather','/api/weather/design'),('air-quality','/api/air-quality/design'),('user','/api/users/design'),('datahub','/api/datahub/design')]:
             status,doc=request(GATEWAY+'/openapi/'+service)
             record(service+' OpenAPI available through shared Gateway',status==200 and path in doc.get('paths',{}))
             record(service+' Swagger Try-it-out stays on Gateway origin',all(s.get('url')=='/' for s in doc.get('servers',[])) and bool(doc.get('servers')))
         status,cfg=request(GATEWAY+'/v3/api-docs/swagger-config')
-        record('Unified Swagger lists all seven services',status==200 and len(cfg.get('urls',[]))==7)
+        record('Unified Swagger lists all six services',status==200 and len(cfg.get('urls',[]))==6)
         record('Swagger UI served by shared Gateway',request(GATEWAY+'/swagger-ui/index.html')[0]==200)
         for _ in range(8):request(GATEWAY+'/api/forecasts/TUNIS')
         wait(lambda:'Load balancing forecast-service = RoundRobinLoadBalancer' in (RUN/'gateway.log').read_text(errors='replace'),'default strategy startup log')
