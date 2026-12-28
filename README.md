@@ -21,10 +21,6 @@ Responsable : **Nour Maroufi**. Base : **PostgreSQL**. Java 17, Spring Boot 3.5.
 - OpenAPI : `/v3/api-docs` dans le service, `/openapi/weather` par le Gateway commun. Actuator : `/actuator/health`, `/actuator/info`.
 - Base dédiée, initialisation du schéma au démarrage selon le service, volume Docker persistant. Aucun mot de passe réel, token, fichier `.env`, cache IDE ou dossier `target` n’est inclus.
 
-## Construire avant le push
-
-Extraire le ZIP, ouvrir ce dossier dans IntelliJ comme projet Maven, puis exécuter `mvn -B verify` à sa racine (Java 17 et Maven requis). Le Dockerfile reconstruit l’application depuis les sources ; il n’utilise pas de JAR privé préinstallé.
-
 ## Intégrer au dépôt de l’équipe
 
 1. Partir d’un clone à jour du dépôt public et conserver ses propres changements dans un commit ou un stash.
