@@ -86,7 +86,7 @@ public class ForecastController {
     @PutMapping("/runs/{id}")
     @Operation(summary = "Corriger une version existante")
     public ForecastRun update(@PathVariable String city, @PathVariable UUID id, @Valid @RequestBody RunRequest request) {
-        Update changes = new Update().set("issuedAt", request.issuedAt()).set("hours", request.hours());
+        Update changes = new Update().set("issuedAt", request.issuedAt()).set("hours", request.hours()).push("pendingEvents",ForecastRun.PendingEvent.of("ForecastUpdated",request.issuedAt(),request.hours()));
         ForecastRun run = mongoTemplate.findAndModify(runQuery(city, id), changes,
                 FindAndModifyOptions.options().returnNew(true), ForecastRun.class);
         if (run == null) {
@@ -99,7 +99,7 @@ public class ForecastController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Supprimer une version")
     public void delete(@PathVariable String city, @PathVariable UUID id) {
-        if (mongoTemplate.updateFirst(runQuery(city, id), new Update().set("deleted", true), ForecastRun.class).getMatchedCount() == 0) {
+        if (mongoTemplate.updateFirst(runQuery(city, id), new Update().set("deleted", true).push("pendingEvents",ForecastRun.PendingEvent.of("ForecastDeleted",java.time.Instant.now(),java.util.List.of())), ForecastRun.class).getMatchedCount() == 0) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
     }

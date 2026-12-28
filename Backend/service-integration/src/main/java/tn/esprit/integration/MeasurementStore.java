@@ -49,7 +49,7 @@ public class MeasurementStore {
         var document = body(city, id, input);
         db.update("INSERT INTO measurements (id, city, valid_ms, body) VALUES (?, ?, ?, ?)",
                 id.toString(), city, validAt.toEpochMilli(), document.toString());
-        outbox.enqueue(eventType, city, Map.of("id", id.toString(), "operation", "created"));
+        outbox.enqueue(eventType, city, Map.of("id", id.toString(), "operation", "created","measurement",document));
         return document;
     }
 
@@ -74,7 +74,7 @@ public class MeasurementStore {
         var document = body(city, id, input);
         if (db.update("UPDATE measurements SET valid_ms=?, body=? WHERE city=? AND id=?",
                 validAt.toEpochMilli(), document.toString(), city, id.toString()) == 0) throw missing();
-        outbox.enqueue(eventType, city, Map.of("id", id.toString(), "operation", "updated"));
+        outbox.enqueue(eventType, city, Map.of("id", id.toString(), "operation", "updated","measurement",document));
         return document;
     }
 

@@ -1,24 +1,10 @@
 {
-  "name": "meteosentinel-validation1",
+  "name": "member-forecast",
   "services": {
-    "weather-db": {
-      "image": "postgres:17-alpine",
-      "networks": [
-        "backend"
-      ],
-      "environment": {
-        "POSTGRES_DB": "weather_db",
-        "POSTGRES_USER": "weather",
-        "POSTGRES_PASSWORD": "${WEATHER_DB_PASSWORD:?required}"
-      },
-      "volumes": [
-        "weather-data:/var/lib/postgresql/data"
-      ]
-    },
-    "forecast-db": {
+    "member-forecast-db": {
       "image": "mongo:8.0",
       "networks": [
-        "backend"
+        "team"
       ],
       "environment": {
         "MONGO_INITDB_ROOT_USERNAME": "forecast",
@@ -26,197 +12,27 @@
       },
       "volumes": [
         "forecast-data:/data/db"
-      ]
-    },
-    "air-quality-db": {
-      "image": "mysql:8.4",
-      "networks": [
-        "backend"
-      ],
-      "environment": {
-        "MYSQL_DATABASE": "air_quality_db",
-        "MYSQL_USER": "airquality",
-        "MYSQL_PASSWORD": "${AIR_DB_PASSWORD:?required}",
-        "MYSQL_ROOT_PASSWORD": "${AIR_ROOT_PASSWORD:?required}"
-      },
-      "volumes": [
-        "air-data:/var/lib/mysql"
-      ]
-    },
-    "user-db": {
-      "image": "mariadb:11.4",
-      "networks": [
-        "backend"
-      ],
-      "environment": {
-        "MARIADB_DATABASE": "user_db",
-        "MARIADB_USER": "appuser",
-        "MARIADB_PASSWORD": "${USER_DB_PASSWORD:?required}",
-        "MARIADB_ROOT_PASSWORD": "${USER_ROOT_PASSWORD:?required}"
-      },
-      "volumes": [
-        "user-data:/var/lib/mysql"
-      ]
-    },
-    "activity-db": {
-      "image": "qdrant/qdrant:v1.15.5",
-      "networks": [
-        "backend"
-      ],
-      "environment": {
-        "QDRANT__SERVICE__API_KEY": "${ACTIVITY_DB_API_KEY:?required}"
-      },
-      "volumes": [
-        "activity-data:/qdrant/storage"
-      ]
-    },
-    "datahub-db": {
-      "image": "clickhouse/clickhouse-server:25.8",
-      "networks": [
-        "backend"
-      ],
-      "environment": {
-        "CLICKHOUSE_DB": "datahub_db",
-        "CLICKHOUSE_USER": "datahub",
-        "CLICKHOUSE_PASSWORD": "${DATAHUB_DB_PASSWORD:?required}",
-        "CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT": "1"
-      },
-      "volumes": [
-        "datahub-data:/var/lib/clickhouse"
-      ]
-    },
-    "rabbitmq": {
-      "image": "rabbitmq:4.1-management-alpine",
-      "networks": [
-        "backend"
-      ],
-      "environment": {
-        "RABBITMQ_DEFAULT_USER": "meteosentinel",
-        "RABBITMQ_DEFAULT_PASS": "${RABBITMQ_PASSWORD:?required}"
-      },
-      "volumes": [
-        "rabbit-data:/var/lib/rabbitmq"
-      ],
-      "ports": [
-        "127.0.0.1:15672:15672"
       ],
       "healthcheck": {
         "test": [
-          "CMD",
-          "rabbitmq-diagnostics",
-          "-q",
-          "ping"
+          "CMD-SHELL",
+          "mongosh --quiet --username \"$${MONGO_INITDB_ROOT_USERNAME}\" --password \"$${MONGO_INITDB_ROOT_PASSWORD}\" --authenticationDatabase admin --eval \"db.adminCommand({ping:1})\" >/dev/null"
         ],
-        "interval": "10s",
-        "timeout": "5s",
-        "retries": 12
-      }
-    },
-    "keycloak-db": {
-      "image": "postgres:17-alpine",
-      "networks": [
-        "backend"
-      ],
-      "environment": {
-        "POSTGRES_DB": "keycloak",
-        "POSTGRES_USER": "keycloak",
-        "POSTGRES_PASSWORD": "${KEYCLOAK_DB_PASSWORD:?required}"
-      },
-      "volumes": [
-        "keycloak-data:/var/lib/postgresql/data"
-      ],
-      "healthcheck": {
-        "test": [
-          "CMD",
-          "pg_isready",
-          "-U",
-          "keycloak"
-        ],
-        "interval": "5s",
-        "timeout": "3s",
+        "interval": "15s",
+        "timeout": "10s",
         "retries": 20
-      }
-    },
-    "keycloak": {
-      "image": "quay.io/keycloak/keycloak:26.4.1",
-      "networks": [
-        "backend"
-      ],
-      "environment": {
-        "KC_BOOTSTRAP_ADMIN_USERNAME": "admin",
-        "KC_BOOTSTRAP_ADMIN_PASSWORD": "${KEYCLOAK_ADMIN_PASSWORD:?required}",
-        "KC_DB": "postgres",
-        "KC_DB_URL": "jdbc:postgresql://keycloak-db:5432/keycloak",
-        "KC_DB_USERNAME": "keycloak",
-        "KC_DB_PASSWORD": "${KEYCLOAK_DB_PASSWORD:?required}",
-        "KC_HOSTNAME": "http://localhost:8088",
-        "METEO_CLIENT_SECRET": "${METEO_CLIENT_SECRET:?required}",
-        "JAVA_OPTS_KC_HEAP": "-Xms64m -Xmx384m"
       },
-      "volumes": [
-        "./Backend/keycloak/realm.json:/opt/keycloak/data/import/realm.json:ro"
-      ],
       "command": [
-        "start-dev",
-        "--import-realm"
+        "mongod",
+        "--wiredTigerCacheSizeGB",
+        "0.25"
       ],
-      "ports": [
-        "127.0.0.1:8088:8080"
-      ],
-      "depends_on": {
-        "keycloak-db": {
-          "condition": "service_healthy"
-        }
-      }
+      "restart": "unless-stopped"
     },
-    "weather-service": {
+    "member-forecast-service": {
       "build": {
         "context": ".",
-        "args": {
-          "MODULE": "weather-service"
-        }
-      },
-      "environment": {
-        "BIND_ADDRESS": "0.0.0.0",
-        "EUREKA_URL": "http://eureka-server:8762/eureka/",
-        "CONFIG_SERVER_URL": "http://config-server:8889",
-        "SPRING_PROFILES_ACTIVE": "secure,databases",
-        "OIDC_ISSUER": "http://localhost:8088/realms/meteosentinel",
-        "OIDC_JWKS": "http://keycloak:8080/realms/meteosentinel/protocol/openid-connect/certs",
-        "SPRING_RABBITMQ_HOST": "rabbitmq",
-        "SPRING_RABBITMQ_USERNAME": "meteosentinel",
-        "SPRING_RABBITMQ_PASSWORD": "${RABBITMQ_PASSWORD}",
-        "DB_URL": "jdbc:postgresql://weather-db:5432/weather_db",
-        "DB_USER": "weather",
-        "DB_PASSWORD": "${WEATHER_DB_PASSWORD}",
-        "EUREKA_INSTANCE_IP_ADDRESS": "$${spring.cloud.client.ip-address}",
-        "EUREKA_INSTANCE_INSTANCE_ID": "$${spring.application.name}:$${spring.cloud.client.hostname}:$${server.port}"
-      },
-      "networks": [
-        "backend"
-      ],
-      "restart": "on-failure",
-      "depends_on": {
-        "eureka-server": {
-          "condition": "service_started"
-        },
-        "config-server": {
-          "condition": "service_started"
-        },
-        "keycloak": {
-          "condition": "service_started"
-        },
-        "weather-db": {
-          "condition": "service_started"
-        },
-        "rabbitmq": {
-          "condition": "service_healthy"
-        }
-      }
-    },
-    "forecast-service": {
-      "build": {
-        "context": ".",
+        "dockerfile": "Dockerfile",
         "args": {
           "MODULE": "forecast-service"
         }
@@ -230,302 +46,47 @@
         "OIDC_JWKS": "http://keycloak:8080/realms/meteosentinel/protocol/openid-connect/certs",
         "SPRING_RABBITMQ_HOST": "rabbitmq",
         "SPRING_RABBITMQ_USERNAME": "meteosentinel",
-        "SPRING_RABBITMQ_PASSWORD": "${RABBITMQ_PASSWORD}",
-        "MONGODB_URI": "mongodb://forecast:${FORECAST_DB_PASSWORD}@forecast-db:27017/forecast_db?authSource=admin",
-        "EUREKA_INSTANCE_IP_ADDRESS": "$${spring.cloud.client.ip-address}",
-        "EUREKA_INSTANCE_INSTANCE_ID": "$${spring.application.name}:$${spring.cloud.client.hostname}:$${server.port}"
-      },
-      "networks": [
-        "backend"
-      ],
-      "restart": "on-failure",
-      "depends_on": {
-        "eureka-server": {
-          "condition": "service_started"
-        },
-        "config-server": {
-          "condition": "service_started"
-        },
-        "keycloak": {
-          "condition": "service_started"
-        },
-        "forecast-db": {
-          "condition": "service_started"
-        },
-        "rabbitmq": {
-          "condition": "service_healthy"
-        }
-      }
-    },
-    "air-quality-service": {
-      "build": {
-        "context": ".",
-        "args": {
-          "MODULE": "air-quality-service"
-        }
-      },
-      "environment": {
-        "BIND_ADDRESS": "0.0.0.0",
-        "EUREKA_URL": "http://eureka-server:8762/eureka/",
-        "CONFIG_SERVER_URL": "http://config-server:8889",
-        "SPRING_PROFILES_ACTIVE": "secure,databases",
-        "OIDC_ISSUER": "http://localhost:8088/realms/meteosentinel",
-        "OIDC_JWKS": "http://keycloak:8080/realms/meteosentinel/protocol/openid-connect/certs",
-        "SPRING_RABBITMQ_HOST": "rabbitmq",
-        "SPRING_RABBITMQ_USERNAME": "meteosentinel",
-        "SPRING_RABBITMQ_PASSWORD": "${RABBITMQ_PASSWORD}",
-        "DB_URL": "jdbc:mysql://air-quality-db:3306/air_quality_db",
-        "DB_USER": "airquality",
-        "DB_PASSWORD": "${AIR_DB_PASSWORD}",
-        "EUREKA_INSTANCE_IP_ADDRESS": "$${spring.cloud.client.ip-address}",
-        "EUREKA_INSTANCE_INSTANCE_ID": "$${spring.application.name}:$${spring.cloud.client.hostname}:$${server.port}"
-      },
-      "networks": [
-        "backend"
-      ],
-      "restart": "on-failure",
-      "depends_on": {
-        "eureka-server": {
-          "condition": "service_started"
-        },
-        "config-server": {
-          "condition": "service_started"
-        },
-        "keycloak": {
-          "condition": "service_started"
-        },
-        "air-quality-db": {
-          "condition": "service_started"
-        },
-        "rabbitmq": {
-          "condition": "service_healthy"
-        }
-      }
-    },
-    "user-service": {
-      "build": {
-        "context": ".",
-        "args": {
-          "MODULE": "user-service"
-        }
-      },
-      "environment": {
-        "BIND_ADDRESS": "0.0.0.0",
-        "EUREKA_URL": "http://eureka-server:8762/eureka/",
-        "CONFIG_SERVER_URL": "http://config-server:8889",
-        "SPRING_PROFILES_ACTIVE": "secure,databases",
-        "OIDC_ISSUER": "http://localhost:8088/realms/meteosentinel",
-        "OIDC_JWKS": "http://keycloak:8080/realms/meteosentinel/protocol/openid-connect/certs",
-        "SPRING_RABBITMQ_HOST": "rabbitmq",
-        "SPRING_RABBITMQ_USERNAME": "meteosentinel",
-        "SPRING_RABBITMQ_PASSWORD": "${RABBITMQ_PASSWORD}",
-        "DB_URL": "jdbc:mariadb://user-db:3306/user_db",
-        "DB_USER": "appuser",
-        "DB_PASSWORD": "${USER_DB_PASSWORD}",
-        "EUREKA_INSTANCE_IP_ADDRESS": "$${spring.cloud.client.ip-address}",
-        "EUREKA_INSTANCE_INSTANCE_ID": "$${spring.application.name}:$${spring.cloud.client.hostname}:$${server.port}"
-      },
-      "networks": [
-        "backend"
-      ],
-      "restart": "on-failure",
-      "depends_on": {
-        "eureka-server": {
-          "condition": "service_started"
-        },
-        "config-server": {
-          "condition": "service_started"
-        },
-        "keycloak": {
-          "condition": "service_started"
-        },
-        "user-db": {
-          "condition": "service_started"
-        },
-        "rabbitmq": {
-          "condition": "service_healthy"
-        }
-      }
-    },
-    "activity-service": {
-      "build": {
-        "context": ".",
-        "args": {
-          "MODULE": "activity-service"
-        }
-      },
-      "environment": {
-        "BIND_ADDRESS": "0.0.0.0",
-        "EUREKA_URL": "http://eureka-server:8762/eureka/",
-        "CONFIG_SERVER_URL": "http://config-server:8889",
-        "SPRING_PROFILES_ACTIVE": "secure,databases,activity-app",
-        "OIDC_ISSUER": "http://localhost:8088/realms/meteosentinel",
-        "OIDC_JWKS": "http://keycloak:8080/realms/meteosentinel/protocol/openid-connect/certs",
-        "SPRING_RABBITMQ_HOST": "rabbitmq",
-        "SPRING_RABBITMQ_USERNAME": "meteosentinel",
-        "SPRING_RABBITMQ_PASSWORD": "${RABBITMQ_PASSWORD}",
-        "DATABASE_URL": "http://activity-db:6333",
-        "DATABASE_API_KEY": "${ACTIVITY_DB_API_KEY}",
+        "SPRING_RABBITMQ_PASSWORD": "${RABBITMQ_PASSWORD:?Set the password of the shared team broker}",
+        "MONGODB_URI": "mongodb://forecast:${FORECAST_DB_PASSWORD}@member-forecast-db:27017/forecast_db?authSource=admin",
         "EUREKA_INSTANCE_IP_ADDRESS": "$${spring.cloud.client.ip-address}",
         "EUREKA_INSTANCE_INSTANCE_ID": "$${spring.application.name}:$${spring.cloud.client.hostname}:$${server.port}",
-        "ACTIVITY_OUTBOX_DIR": "/var/lib/activity/outbox"
+        "JAVA_TOOL_OPTIONS": "-Xms32m -Xmx160m -XX:MaxMetaspaceSize=144m -XX:ActiveProcessorCount=2",
+        "SERVER_PORT": "8212",
+        "EUREKA_CLIENT_HEALTHCHECK_ENABLED": "true",
+        "MANAGEMENT_HEALTH_RABBIT_ENABLED": "true",
+        "EUREKA_INSTANCE_LEASE_EXPIRATION_DURATION_IN_SECONDS": "30"
       },
       "networks": [
-        "backend"
+        "team"
       ],
-      "restart": "on-failure",
+      "restart": "unless-stopped",
       "depends_on": {
-        "eureka-server": {
-          "condition": "service_started"
-        },
-        "config-server": {
-          "condition": "service_started"
-        },
-        "keycloak": {
-          "condition": "service_started"
-        },
-        "activity-db": {
-          "condition": "service_started"
-        },
-        "rabbitmq": {
+        "member-forecast-db": {
           "condition": "service_healthy"
         }
       },
-      "volumes": [
-        "activity-outbox:/var/lib/activity/outbox"
-      ]
-    },
-    "datahub-service": {
-      "build": {
-        "context": ".",
-        "args": {
-          "MODULE": "datahub-service"
-        }
+      "deploy": {
+        "replicas": 2
       },
-      "environment": {
-        "BIND_ADDRESS": "0.0.0.0",
-        "EUREKA_URL": "http://eureka-server:8762/eureka/",
-        "CONFIG_SERVER_URL": "http://config-server:8889",
-        "SPRING_PROFILES_ACTIVE": "secure,databases",
-        "OIDC_ISSUER": "http://localhost:8088/realms/meteosentinel",
-        "OIDC_JWKS": "http://keycloak:8080/realms/meteosentinel/protocol/openid-connect/certs",
-        "SPRING_RABBITMQ_HOST": "rabbitmq",
-        "SPRING_RABBITMQ_USERNAME": "meteosentinel",
-        "SPRING_RABBITMQ_PASSWORD": "${RABBITMQ_PASSWORD}",
-        "DATABASE_URL": "http://datahub-db:8123",
-        "DATABASE_API_KEY": "${DATAHUB_DB_PASSWORD}",
-        "EUREKA_INSTANCE_IP_ADDRESS": "$${spring.cloud.client.ip-address}",
-        "EUREKA_INSTANCE_INSTANCE_ID": "$${spring.application.name}:$${spring.cloud.client.hostname}:$${server.port}",
-        "CLICKHOUSE_USER": "datahub"
-      },
-      "networks": [
-        "backend"
-      ],
-      "restart": "on-failure",
-      "depends_on": {
-        "eureka-server": {
-          "condition": "service_started"
-        },
-        "config-server": {
-          "condition": "service_started"
-        },
-        "keycloak": {
-          "condition": "service_started"
-        },
-        "datahub-db": {
-          "condition": "service_started"
-        },
-        "rabbitmq": {
-          "condition": "service_healthy"
-        }
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "wget -q -O - http://127.0.0.1:$${SERVER_PORT}/actuator/health >/dev/null"
+        ],
+        "interval": "15s",
+        "timeout": "10s",
+        "retries": 20,
+        "start_period": "60s"
       }
-    },
-    "eureka-server": {
-      "build": {
-        "context": ".",
-        "args": {
-          "MODULE": "eureka-server"
-        }
-      },
-      "environment": {
-        "BIND_ADDRESS": "0.0.0.0",
-        "SERVICE_IP": "eureka-server",
-        "EUREKA_URL": "http://eureka-server:8762/eureka/",
-        "CONFIG_SERVER_URL": "http://config-server:8889"
-      },
-      "networks": [
-        "backend"
-      ],
-      "restart": "on-failure",
-      "ports": [
-        "127.0.0.1:8762:8762"
-      ]
-    },
-    "config-server": {
-      "build": {
-        "context": ".",
-        "args": {
-          "MODULE": "config-server"
-        }
-      },
-      "environment": {
-        "BIND_ADDRESS": "0.0.0.0",
-        "SERVICE_IP": "config-server",
-        "EUREKA_URL": "http://eureka-server:8762/eureka/",
-        "CONFIG_SERVER_URL": "http://config-server:8889"
-      },
-      "networks": [
-        "backend"
-      ],
-      "restart": "on-failure"
-    },
-    "api-gateway": {
-      "build": {
-        "context": ".",
-        "args": {
-          "MODULE": "api-gateway"
-        }
-      },
-      "environment": {
-        "BIND_ADDRESS": "0.0.0.0",
-        "SERVICE_IP": "api-gateway",
-        "EUREKA_URL": "http://eureka-server:8762/eureka/",
-        "CONFIG_SERVER_URL": "http://config-server:8889",
-        "SPRING_PROFILES_ACTIVE": "secure,databases",
-        "OIDC_ISSUER": "http://localhost:8088/realms/meteosentinel",
-        "OIDC_JWKS": "http://keycloak:8080/realms/meteosentinel/protocol/openid-connect/certs",
-        "SPRING_RABBITMQ_HOST": "rabbitmq",
-        "SPRING_RABBITMQ_USERNAME": "meteosentinel",
-        "SPRING_RABBITMQ_PASSWORD": "${RABBITMQ_PASSWORD}"
-      },
-      "networks": [
-        "backend"
-      ],
-      "restart": "on-failure",
-      "depends_on": [
-        "eureka-server",
-        "config-server",
-        "keycloak"
-      ],
-      "ports": [
-        "127.0.0.1:8180:8180"
-      ]
+    }
+  },
+  "networks": {
+    "team": {
+      "external": true,
+      "name": "${TEAM_NETWORK:-meteosentinel-complete_backend}"
     }
   },
   "volumes": {
-    "weather-data": {},
-    "forecast-data": {},
-    "air-data": {},
-    "user-data": {},
-    "activity-data": {},
-    "datahub-data": {},
-    "rabbit-data": {},
-    "keycloak-data": {},
-    "activity-outbox": {}
-  },
-  "networks": {
-    "backend": {
-      "driver": "bridge"
-    }
+    "forecast-data": {}
   }
 }

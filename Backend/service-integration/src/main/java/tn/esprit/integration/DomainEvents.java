@@ -22,6 +22,16 @@ public class DomainEvents {
     public static final String ARCHIVE = "datahub.domain.events";
     private static final String DEAD = "meteo.dead";
     private static final Logger log = LoggerFactory.getLogger(DomainEvents.class);
+    @Bean
+    public org.springframework.boot.web.servlet.FilterRegistrationBean<org.springframework.web.filter.OncePerRequestFilter> instanceIdentity(
+            @Value("${eureka.instance.instance-id:${spring.application.name}:${server.port}}")String instance){
+        var filter=new org.springframework.web.filter.OncePerRequestFilter(){
+            @Override protected void doFilterInternal(jakarta.servlet.http.HttpServletRequest request,jakarta.servlet.http.HttpServletResponse response,jakarta.servlet.FilterChain chain)throws java.io.IOException,jakarta.servlet.ServletException{
+                response.setHeader("X-Service-Instance",instance);chain.doFilter(request,response);
+            }
+        };
+        return new org.springframework.boot.web.servlet.FilterRegistrationBean<>(filter);
+    }
 
     public record Event(UUID eventId, String eventType, int schemaVersion, String producer,
                         Instant occurredAt, String correlationId, String cityCode, String dataVersion,
@@ -69,12 +79,19 @@ public class DomainEvents {
             String service = name + "-service";
             addQueue(items, exchange, dead, service + ".receipts", "receipt." + service);
         }
+        addQueue(items,exchange,dead,"weather-service.context","domain.air-quality-service");
+        addQueue(items,exchange,dead,"forecast-service.context","domain.weather-service");
+        addQueue(items,exchange,dead,"air-quality-service.context","domain.forecast-service");
+        addQueue(items,exchange,dead,"user-service.context","activity.published.v1");
+        addQueue(items,exchange,dead,"activity-service.context","domain.forecast-service");
+        for(String key:new String[]{"domain.weather-service","domain.air-quality-service"})
+            items.add(new Binding("activity-service.context",Binding.DestinationType.QUEUE,EXCHANGE,key,null));
         return new Declarables(items);
     }
 
     private static void addQueue(java.util.List<Declarable> items, TopicExchange exchange,
                                  DirectExchange dead, String name, String key) {
-        var queue = QueueBuilder.durable(name).deadLetterExchange(DEAD).deadLetterRoutingKey(name).build();
+        var queue = QueueBuilder.durable(name).withArgument("x-single-active-consumer",true).deadLetterExchange(DEAD).deadLetterRoutingKey(name).build();
         var quarantine = new Queue(name + ".dlq", true);
         items.addAll(java.util.List.of(queue, quarantine, BindingBuilder.bind(queue).to(exchange).with(key),
                 BindingBuilder.bind(quarantine).to(dead).with(name)));

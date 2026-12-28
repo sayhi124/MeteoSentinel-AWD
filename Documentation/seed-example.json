@@ -1,0 +1,29 @@
+{
+  "issuedAt": "2026-12-28T11:57:26.082070+00:00",
+  "hours": [
+    {
+      "validAt": "2026-12-28T12:00:00+00:00",
+      "apparentC": 20,
+      "rainMm": 0,
+      "windKmh": 8
+    },
+    {
+      "validAt": "2026-12-28T13:00:00+00:00",
+      "apparentC": 21,
+      "rainMm": 0,
+      "windKmh": 8
+    },
+    {
+      "validAt": "2026-12-28T14:00:00+00:00",
+      "apparentC": 22,
+      "rainMm": 0,
+      "windKmh": 8
+    },
+    {
+      "validAt": "2026-12-28T15:00:00+00:00",
+      "apparentC": 23,
+      "rainMm": 0,
+      "windKmh": 8
+    }
+  ]
+}

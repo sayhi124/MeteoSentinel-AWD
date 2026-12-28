@@ -1,0 +1,17 @@
+{
+  "service": "forecast-service",
+  "owner": "Dhia Borzli",
+  "database": "MongoDB",
+  "packagedAt": "2026-12-28T11:57:02.989521+00:00",
+  "teamRepository": "https://github.com/sayhi124/MeteoSentinel-AWD",
+  "sharedFiles": {
+    "pom.xml": "3e28259bdcde247ec55aa38d8c88fccaf20ad86289383d17d05506ca04e02d06",
+    "src/main/java/tn/esprit/integration/DomainEvents.java": "44495b0be5d10e3dda194e97d7d9f96e7ebc7dcce02a4ebcd156172579f0039b",
+    "src/main/java/tn/esprit/integration/MeasurementStore.java": "a2fb5806876cb6286e982335becc01380878a563389eead2dcfb994fac4e76e7",
+    "src/main/java/tn/esprit/integration/PeerClient.java": "edb51adacab2d7e0a665e9971f8471ca536762ed2315df18f95bef27de14ef4a",
+    "src/main/java/tn/esprit/integration/SecurityRoles.java": "2d51abc51652b98ec210fe4dcad86c49795dc459e2ab8896112e1f41280991ba",
+    "src/main/java/tn/esprit/integration/SqlContextInbox.java": "ab847c22a875c9768db8fda383e4d3197640e4413890f2df49edf2cfb99806ff",
+    "src/main/java/tn/esprit/integration/SqlOutbox.java": "ba2405a90db4a0d0579254e954af9403cef2defbbfc239fdbbe1f60618a5829c"
+  },
+  "runtimeEndToEndStatus": "Not fully validated; intermittent Gateway 503 on cross-service calls is under investigation in the integration workspace."
+}
